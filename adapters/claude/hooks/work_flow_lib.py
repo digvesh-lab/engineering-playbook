@@ -138,6 +138,7 @@ class Run:
         self.branch = parse_branch(field(text, 'branch'))
         self.base = parse_base(field(text, 'base'))
         self.env = parse_env(field(text, 'env'))
+        self.type = (field(text, 'type') or '').split('|')[0].strip().lower()
         self.steps, self.has_steps = steps_of(text)
 
     @property
