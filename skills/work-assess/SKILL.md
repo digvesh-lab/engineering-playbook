@@ -112,8 +112,9 @@ Switch: `assess`. On auto, pass only if:
 A verdict of `unclear` or `no-go` is a hard stop. Report and ask. For
 `no-go` on an issue, offer to write a reply. `work-memory` records the run.
 
-For `answered`: give the answer, then run `work-memory` in record mode. The
-run ends. This is not a hard stop.
+For `answered`: give the answer. In the same edit, write `skip (question)`
+for each step from `explain` to `ship`. Then run `work-memory` in record
+mode. The run ends. This is not a hard stop.
 
 ## Next
 

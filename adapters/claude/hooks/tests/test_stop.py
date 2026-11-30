@@ -26,13 +26,47 @@ class StopProblems(TempCase):
         self.assertEqual(len(out), 1)
         self.assertIn('lacks grill, propose', out[0])
 
-    def test_missing_steps_tolerated_early_question_or_aborted(self):
+    def test_missing_steps_tolerated_early_or_aborted(self):
         early = run_text(branch='', steps={'recall': 'passed', 'assess': 'pending'})
         self.assertEqual(self.problems(early), [])
-        question = run_text(branch='', type='question', steps={'recall': 'passed', 'explain': 'passed'})
-        self.assertEqual(self.problems(question), [])
+        early_question = run_text(branch='', type='question', steps={'recall': 'passed', 'assess': 'pending'})
+        self.assertEqual(self.problems(early_question), [])
         aborted = run_text(branch='', steps={'recall': 'passed', 'propose': 'aborted (user)'})
         self.assertEqual(self.problems(aborted), [])
+
+    def test_question_short_block_reported(self):
+        answered = run_text(branch='', type='question', steps={'recall': 'passed', 'assess': 'passed'})
+        out = self.problems(answered)
+        self.assertEqual(len(out), 1)
+        self.assertIn('lacks explain, grill, propose', out[0])
+        self.assertIn('remember', out[0])
+
+    def test_question_full_profile_passes(self):
+        steps = {'recall': 'passed', 'assess': 'passed'}
+        steps.update({n: 'skip (question)' for n in lib.ORDER[2:11]})
+        steps['remember'] = 'pending'
+        self.assertEqual(self.problems(run_text(branch='', type='question', steps=steps)), [], 'answered, no index yet')
+        steps['remember'] = 'passed'
+        self.assertTrue(any('step 12 not run' in p for p in self.problems(
+            run_text(branch='', type='question', steps=steps))), 'remember passed without index')
+        write_index(self.repo, '- 2026-11-30 widget | question | x | no branch | x | pf=0\n')
+        self.assertEqual(self.problems(run_text(branch='', type='question', steps=steps)), [])
+
+    def test_unknown_step_reported(self):
+        steps = states(ship='pending', remember='pending')
+        steps['run'] = 'passed'
+        out = self.problems(run_text(branch='', steps=steps))
+        self.assertEqual(len(out), 1)
+        self.assertIn('unknown step run', out[0])
+
+    def test_on_call_steps_allowed(self):
+        steps = states(ship='pending', remember='pending')
+        steps.update({'research': 'passed', 'prototype': 'skip'})
+        self.assertEqual(self.problems(run_text(branch='', steps=steps)), [])
+
+    def test_code_run_ship_skip_needs_index(self):
+        out = self.problems(run_text(branch='', steps=states(ship='skip (user)', remember='pending')))
+        self.assertTrue(any('step 12 not run' in p for p in out))
 
     def test_missing_steps_when_branch_set(self):
         out = self.problems(run_text(branch='feat/nope', steps={'recall': 'passed'}))

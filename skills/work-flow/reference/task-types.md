@@ -19,6 +19,11 @@ makes no branch, no commit, and no pull request. `work-memory` records its
 index line. If the user then asks for the change, start a new run with the
 answer as its evidence.
 
+A one-time operation that changes no code in the repository, for example a
+script outside the repository or a data backfill that the user runs, is also
+a `question`. Record each run of it and its result under "Verdict and
+evidence". Do not add a step for it.
+
 If no type fits, use the nearest. Say which and why.
 
 The prefix is the `type` in a branch name, a commit subject, a PR title, and

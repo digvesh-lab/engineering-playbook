@@ -82,9 +82,9 @@ git-standards: repository convention | git-standards skill | defaults
 env: []
 delivery: single | stacked     # stacked: see "Stacked delivery" in reference/tickets.md
 pieces:              # stacked only: key, branch, base, PR, issue, status, tries, rounds
-steps:               # pending | passed (user) | passed (auto: <reason>) | passed (unrecorded) | redo | stopped
+steps:               # pending | passed (user) | passed (auto: <reason>) | passed (unrecorded) | redo | stopped | skip (<reason>)
   recall: pending    # each passed step also records its last commit hash
-  ...
+  ...                # all 12 steps, for each type; only research and prototype may be added
 ## Recalled from memory
 ## Task summary
 ## Verdict and evidence
