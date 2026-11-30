@@ -232,7 +232,10 @@ def stop_problems(run, git, read_text):
             if base and git.merge_base(run.repo, head, base) != head:
                 if not any(head.startswith(t) for t in HEX_RE.findall(run.text)):
                     out.append(f'commit {head[:7]} on {run.branch} is not recorded')
-    if (run.steps.get('ship') or '').startswith('passed') or run.done('remember'):
+    # A question run skips ship before work-memory runs, so only a passed ship starts the check there.
+    shipped = (run.steps.get('ship') or '').startswith('passed') if run.type.startswith('question') \
+        else run.done('ship')
+    if shipped or run.done('remember'):
         index = os.path.join(run.repo, '.agents', 'work-flow', 'memory', 'index.md')
         if not index_has_final_line(read_text(index), run.slug):
             out.append(f'step 12 not run (no final line for {run.slug} in {index})')

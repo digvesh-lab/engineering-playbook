@@ -64,6 +64,10 @@ class StopProblems(TempCase):
         steps.update({'research': 'passed', 'prototype': 'skip'})
         self.assertEqual(self.problems(run_text(branch='', steps=steps)), [])
 
+    def test_code_run_ship_skip_needs_index(self):
+        out = self.problems(run_text(branch='', steps=states(ship='skip (user)', remember='pending')))
+        self.assertTrue(any('step 12 not run' in p for p in out))
+
     def test_missing_steps_when_branch_set(self):
         out = self.problems(run_text(branch='feat/nope', steps={'recall': 'passed'}))
         self.assertTrue(any('lacks assess' in p for p in out))
