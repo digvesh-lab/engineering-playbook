@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 
 ORDER = ['recall', 'assess', 'explain', 'grill', 'propose', 'build', 'test',
          'clean', 'prune', 'review', 'ship', 'remember']
+ON_CALL = ('research', 'prototype')
 OPEN = ('pending', 'stopped', 'redo')
 DONE = ('passed', 'skip')
 FINISHED = ('aborted',)
@@ -211,8 +212,12 @@ def stop_problems(run, git, read_text):
     if not run.has_steps:
         return ['no steps: block']
     out = []
-    beyond_assess = any(n in run.steps for n in ORDER[2:])
-    if run.type != 'question' and not run.aborted and (beyond_assess or run.branch):
+    unknown = [n for n in run.steps if n not in ORDER and n not in ON_CALL]
+    if unknown:
+        out.append('steps: block has unknown step ' + ', '.join(unknown)
+                   + ' (use the 12 steps; record an operation under Verdict and evidence)')
+    started = run.done('assess') or any(n in run.steps for n in ORDER[2:]) or run.branch
+    if not run.aborted and started:
         missing = [n for n in ORDER if n not in run.steps]
         if missing:
             out.append('steps: block lacks ' + ', '.join(missing))
