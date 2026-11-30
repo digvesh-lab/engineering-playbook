@@ -44,10 +44,12 @@ class StopProblems(TempCase):
     def test_question_full_profile_passes(self):
         steps = {'recall': 'passed', 'assess': 'passed'}
         steps.update({n: 'skip (question)' for n in lib.ORDER[2:11]})
-        steps['remember'] = 'passed'
-        write_index(self.repo, '- 2026-11-30 widget | question | x | no branch | x | pf=0\n')
-        self.assertEqual(self.problems(run_text(branch='', type='question', steps=steps)), [])
         steps['remember'] = 'pending'
+        self.assertEqual(self.problems(run_text(branch='', type='question', steps=steps)), [], 'answered, no index yet')
+        steps['remember'] = 'passed'
+        self.assertTrue(any('step 12 not run' in p for p in self.problems(
+            run_text(branch='', type='question', steps=steps))), 'remember passed without index')
+        write_index(self.repo, '- 2026-11-30 widget | question | x | no branch | x | pf=0\n')
         self.assertEqual(self.problems(run_text(branch='', type='question', steps=steps)), [])
 
     def test_unknown_step_reported(self):

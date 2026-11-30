@@ -215,7 +215,7 @@ def stop_problems(run, git, read_text):
     unknown = [n for n in run.steps if n not in ORDER and n not in ON_CALL]
     if unknown:
         out.append('steps: block has unknown step ' + ', '.join(unknown)
-                   + ' (use the 12 steps; record an operation under Verdict and evidence)')
+                   + ' (use the 12 steps, plus research or prototype)')
     started = run.done('assess') or any(n in run.steps for n in ORDER[2:]) or run.branch
     if not run.aborted and started:
         missing = [n for n in ORDER if n not in run.steps]
@@ -232,7 +232,7 @@ def stop_problems(run, git, read_text):
             if base and git.merge_base(run.repo, head, base) != head:
                 if not any(head.startswith(t) for t in HEX_RE.findall(run.text)):
                     out.append(f'commit {head[:7]} on {run.branch} is not recorded')
-    if run.done('ship') or run.done('remember'):
+    if (run.steps.get('ship') or '').startswith('passed') or run.done('remember'):
         index = os.path.join(run.repo, '.agents', 'work-flow', 'memory', 'index.md')
         if not index_has_final_line(read_text(index), run.slug):
             out.append(f'step 12 not run (no final line for {run.slug} in {index})')
