@@ -28,5 +28,6 @@ Not applied (the other 20 percent):
 - Commit messages. Use the convention of the repository.
 - Explanations in `work-explain`. A longer sentence is permitted if it makes
   a concept easier to understand.
+- The client update of `work-standup`. Follow its `reference/plain-language.md`.
 
 If the user writes in a different language, answer in that language with the same rules.

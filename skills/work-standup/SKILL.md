@@ -1,6 +1,6 @@
 ---
 name: work-standup
-description: Standup report for work-flow. Builds a yesterday, today, and blockers update from local git, the work-flow records, and GitHub when gh is available. Changes nothing. Use when the user asks for a standup or runs /work-standup.
+description: Standup report for work-flow. Builds a plain-language update for a client or manager (or a technical one for the team) from local git, the work-flow records, and GitHub when gh is available. Changes nothing. Use when the user asks for a standup or runs /work-standup.
 ---
 
 # Standup: what changed, what is next, what blocks
@@ -13,7 +13,12 @@ Only the user starts it. It works in a repository with no work-flow runs.
 /work-standup since=<date>       since a date (YYYY-MM-DD)
 /work-standup run=<slug>         one work-flow run only
 /work-standup format=plain       plain text for a chat tool (default: markdown)
+/work-standup audience=team      technical update for developers (default: client)
+/work-standup detail=on          add the evidence at the end of a client update
 ```
+
+The default audience is a client or a manager. Write for them with the
+rules in `reference/plain-language.md`. `audience=team` keeps the technical words.
 
 ## Rules
 
@@ -92,19 +97,21 @@ If a command fails, record the reason in 1 line and continue.
 
 ## Status words
 
-Use the strongest word that the evidence supports.
+Use the strongest word that the evidence supports. Use the team word for
+`audience=team` and the client word for the default audience.
 
-| Evidence | Word |
-| -------- | ---- |
-| a commit only | committed (not verified) |
-| `build` passed, `test` not passed | built, not tested |
-| `test` passed | tested |
-| a step is `redo` after a review | in rework after review round n |
-| `review` passed | reviewed |
-| the branch is on the remote | pushed |
-| a PR is open, merged, or closed | PR #n open, merged, or closed |
-| CI failed on the PR | CI failing |
-| an `index.md` outcome | the outcome as it is written |
+| Evidence | Team word | Client word |
+| -------- | --------- | ----------- |
+| a commit only | committed (not verified) | written, not yet checked |
+| `build` passed, `test` not passed | built, not tested | built, checks still to run |
+| `test` passed | tested | working, and our checks pass |
+| a step is `redo` after a review | in rework after review round n | improving it after a quality check |
+| `review` passed | reviewed | checked by a second reviewer |
+| the branch is on the remote | pushed | saved to the shared code store |
+| a PR is open, merged, or closed | PR #n open, merged, or closed | waiting for approval, approved and added, or set aside |
+| CI failed on the PR | CI failing | an automatic check failed; we are fixing it |
+| an `index.md` outcome | the outcome as it is written | the outcome in plain words |
+| not on the remote | not pushed | on our machine only, not shared yet |
 
 ## Build the update
 
@@ -125,8 +132,41 @@ Use the strongest word that the evidence supports.
    For each blocker, say what removes it.
 4. Remove each item that has no evidence. The update is done when each
    item has evidence.
+5. For the default audience, rewrite each item with `reference/plain-language.md`.
+   Merge the items that serve one result into 1 line. Keep the evidence
+   of each item for `detail=on`.
+
+## Plain language
+
+For the default audience, read `reference/plain-language.md` before you
+rewrite the items. It gives the voice, the words to leave out, and examples.
 
 ## Output
+
+For the default audience:
+
+```markdown
+## Update: <window start> to <now>
+
+<1 sentence: the most important result of the period>
+
+### Done
+- <result and why it matters>: <client word>
+
+### Next
+- <what we do next and what it gives>
+
+### What we need from you
+- <need>: <who gives it> - <what it unlocks>
+
+### Risks to know
+- <risk>: <its effect> - <what we do about it>
+```
+
+With `detail=on`, add a section "For the team" at the end. Use the team
+template below for it, without its heading.
+
+For `audience=team`:
 
 ```markdown
 ## Standup: <window start> to <now>
@@ -143,7 +183,10 @@ Use the strongest word that the evidence supports.
 Sources: git (<fetch result>), work-flow records (<n> runs), GitHub (<result>)
 ```
 
-- If a section is empty, write "none".
+- If a section is empty, write "none". For the default audience, leave
+  out an empty "What we need from you" or "Risks to know" section.
+- Blockers that the team removes go in "Risks to know". Blockers that
+  need the reader go in "What we need from you".
 - For `format=plain`, use the same sections with no markdown headings.
 - Do not ask a question at the end. The user can ask for a change.
 
