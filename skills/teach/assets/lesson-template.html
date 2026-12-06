@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* VOICE everyday learning: calm, exact, a lab notebook for one concept
+   IDEA an engineering datasheet that rebuilds the part from first principles
+   PICTURE the derivation route: v0 to vN as stations, each failed or working
+   COLOUR white and black, one mint field, red for a failure, blue for a pass
+   TYPE Space Grotesk headings, Inter text, JetBrains Mono code
+   LAYOUT left sidebar (title, route, section links) stays put; reading column on the right; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0f0e);--ink:light-dark(#111,#ecefed);--mute:light-dark(#5b605d,#a3aaa6);--mint:light-dark(#b8f5d0,#123826);--line:light-dark(#d9dcda,#2a2f2c);--panel:light-dark(#f4f6f5,#161a18);--bad:light-dark(#c4231a,#ff7b6e);--good:light-dark(#1240e0,#8aa6ff);--code:light-dark(#f4f6f5,#151917)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:28px;margin-bottom:14px}
+h3{font-size:19px;margin:22px 0 8px}
+a{color:var(--good)}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+code{background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{margin:0;padding:14px 16px;overflow-x:auto;background:var(--code);border-radius:0 0 8px 8px;line-height:1.5}
+pre code{background:none;padding:0}
+abbr{text-decoration:underline dotted;cursor:help}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--good);z-index:9}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+aside{background:var(--mint)}
+.hero{padding:28px 20px 16px}
+.hero h1{font-size:clamp(28px,3vw,36px)}
+.meta{color:var(--ink);opacity:.75;margin-top:10px;font-size:14px}
+.short{font-size:15px;margin-top:12px}
+.route{display:grid;gap:8px;margin-top:18px}
+.st{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:left;font:inherit;color:inherit;cursor:pointer;position:relative}
+.st:hover,.st:focus-visible{outline:2px solid var(--good)}
+.st{padding:9px 12px}
+.st b{display:inline;font-family:"Space Grotesk",sans-serif;font-size:14px}
+.st small{display:inline;color:var(--mute);font-size:13px;margin-left:6px}
+.st i{float:right}
+.st i{font-style:normal;font-size:13px;font-weight:600}
+.st i.bad{color:var(--bad)}
+.st i.good{color:var(--good)}
+nav{display:flex;flex-wrap:wrap;gap:2px;padding:8px 12px 24px;border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
+nav a{color:var(--ink);text-decoration:none;font-size:14px;padding:6px 8px;border-radius:6px}
+nav a:hover,nav a.on{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+@media(min-width:900px){body{display:grid;grid-template-columns:320px minmax(0,1fr)}aside{position:sticky;top:0;height:100vh;overflow-y:auto}nav{flex-direction:column}}
+@media(max-width:899px){nav{flex-wrap:nowrap;overflow-x:auto}nav a{flex:none}}
+main{max-width:880px;margin:0 auto;padding:0 max(4vw,16px) 80px}
+section{padding-top:44px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:22px}
+.blk{margin:0 0 18px}
+.cap{display:flex;justify-content:space-between;gap:8px;align-items:center;background:var(--panel);border-radius:8px 8px 0 0;padding:6px 10px;font-size:13px;color:var(--mute)}
+.cap span{overflow-wrap:anywhere}
+.out{border-top:1px dashed var(--line);white-space:pre-wrap}
+.out.bad{color:var(--bad)}
+button.sm,.q button,.tabs button,.ctl button{font:inherit;font-size:14px;min-height:36px;padding:6px 12px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.sm:hover,.q button:hover,.tabs button:hover,.ctl button:hover{border-color:var(--ink)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fail{color:var(--bad);font-weight:600;margin:8px 0 4px}
+.next{color:var(--good);font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:600}
+.q{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 18px}
+.q.quick{background:var(--panel);border:0}
+.q .lbl{font-size:13px;color:var(--mute);margin-bottom:4px}
+.q .opts{display:grid;gap:8px;margin-top:10px}
+.q button{text-align:left;min-height:44px}
+.q button.ok{border-color:var(--good);color:var(--good)}
+.q button.no{border-color:var(--bad);color:var(--bad)}
+.q .why{margin-top:10px;font-size:15px}
+.note{border-left:4px solid var(--good);padding:8px 14px;background:var(--panel);border-radius:0 8px 8px 0}
+.note.warn{border-color:var(--bad)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.node{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg);font-weight:600;font-size:14px;transition:background .3s}
+.node.on{background:var(--mint);border-color:var(--ink)}
+.arrow{color:var(--mute)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ctl .say{flex:1 1 240px;font-size:15px}
+.tl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px}
+.tl b{font-family:"Space Grotesk",sans-serif;white-space:nowrap}
+.pz li{display:flex;gap:8px;align-items:center;margin-bottom:6px;list-style:none}
+.pz ol{padding:0}
+.pz code{flex:1;white-space:pre;overflow-x:auto;display:block;padding:6px 8px}
+.pz li.out code{opacity:.4;text-decoration:line-through}
+.pz li.bad code{outline:2px solid var(--bad)}
+.lvl{font-size:12px;border:1px solid var(--line);border-radius:20px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+dl dt{font-weight:600;margin-top:8px}
+dl dd{margin:0 0 0 0;color:var(--mute)}
+@media(max-width:700px){.tl{grid-template-columns:minmax(0,1fr)}.tl b{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.node{transition:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<aside><header class="hero" id="top"></header>
+<nav id="toc" aria-label="Sections"></nav></aside>
+<main id="main"></main>
+<script id="lesson" type="application/json">/*LESSON*/null</script>
+<script>
+{
+const L = JSON.parse(document.getElementById('lesson').textContent);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const gloss = {};
+for (const s of L.sections) for (const b of s.blocks) if (b.type === 'glossary') for (const g of b.items) gloss[g.term.toLowerCase()] = g.def;
+// Inline text: `code`, **bold**, [text](https://url), {{glossary term}}. Text is escaped first.
+const md = (s) => esc(s)
+  .replace(/`([^`]+)`/g, '<code>$1</code>')
+  .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+  .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+  .replace(/\{\{([^}]+)\}\}/g, (m, t) => gloss[t.toLowerCase()] ? `<abbr title="${esc(gloss[t.toLowerCase()])}">${t}</abbr>` : t);
+let uid = 0;
+const id = () => 'b' + (++uid);
+const codeBox = (b) => {
+  const k = id();
+  return `<div class="blk"><div class="cap"><span>${esc(b.file || b.lang || 'code')}</span><span>${b.run ? `<button class="sm" data-run="${k}">Run</button> ` : ''}<button class="sm" data-copy="${k}">Copy</button></span></div>` +
+    `<pre id="${k}" ${b.run ? 'contenteditable="plaintext-only" spellcheck="false"' : ''}><code>${esc(b.code)}</code></pre>` +
+    (b.output != null ? `<pre class="out" id="${k}o">${esc(b.output)}</pre>` : (b.run ? `<pre class="out" id="${k}o" hidden></pre>` : '')) + '</div>';
+};
+const quiz = (b, quick) => {
+  const k = id();
+  return `<div class="q${quick ? ' quick' : ''}" id="${k}" data-q="${esc(JSON.stringify(b.options.map((o) => [!!o.correct, o.why || ''])))}">` +
+    `<div class="lbl">${quick ? 'Quick check' : 'Question'}</div><div>${md(b.q)}</div><div class="opts">` +
+    b.options.map((o, i) => `<button data-i="${i}">${md(o.text)}</button>`).join('') + `</div><div class="why" aria-live="polite"></div></div>`;
+};
+const R = {
+  p: (b) => `<p>${md(b.text)}</p>`,
+  list: (b) => `<${b.ordered ? 'ol' : 'ul'} class="blk">${b.items.map((i) => `<li>${md(i)}</li>`).join('')}</${b.ordered ? 'ol' : 'ul'}>`,
+  code: codeBox,
+  note: (b) => `<div class="blk note${b.kind === 'warn' ? ' warn' : ''}">${md(b.text)}</div>`,
+  table: (b) => `<div class="blk scroll"><table><thead><tr>${b.head.map((h) => `<th>${md(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map((r) => `<tr>${r.map((c) => `<td>${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`,
+  quick: (b) => quiz(b, true),
+  quiz: (b) => quiz(b, false),
+  reveal: (b) => `<details class="blk"><summary>${md(b.label)}</summary><p>${md(b.text)}</p></details>`,
+  versions: (b) => {
+    const k = id();
+    return `<div class="blk" id="${k}"><div class="tabs" role="tablist">${b.items.map((v, i) => `<button role="tab" aria-selected="${i === 0}" data-tab="${k}-${i}">${esc(v.label)}</button>`).join('')}</div>` +
+      b.items.map((v, i) => `<div id="${k}-${i}" ${i ? 'hidden' : ''}>${v.text ? `<p>${md(v.text)}</p>` : ''}${codeBox({ file: v.file, code: v.code, output: v.output })}` +
+        `${v.failure ? `<div class="fail">Failure: ${md(v.failure)}</div>` : ''}${v.next ? `<p class="next">${md(v.next)}</p>` : ''}${v.check ? quiz(v.check, true) : ''}</div>`).join('') + '</div>';
+  },
+  flow: (b) => {
+    const k = id();
+    return `<div class="blk" id="${k}" data-steps="${esc(JSON.stringify(b.steps.map((s) => s.text)))}"><div class="flow">${b.steps.map((s, i) => `${i ? '<span class="arrow">→</span>' : ''}<span class="node">${esc(s.label)}</span>`).join('')}</div>` +
+      `<div class="ctl"><button data-step="${k}">Step</button><button data-reset="${k}">Reset</button><span class="say" aria-live="polite">${md(b.caption || 'Press Step.')}</span></div></div>`;
+  },
+  timeline: (b) => `<div class="blk tl">${b.items.map((t) => `<b>${esc(t.when)}</b><div>${md(t.text)}</div>`).join('')}</div>`,
+  parsons: (b) => {
+    const k = id();
+    const lines = [...b.lines.map((l, i) => ({ l, i })), ...(b.traps || []).map((l) => ({ l, i: -1 }))];
+    let s = 7; for (let i = lines.length - 1; i > 0; i--) { s = s * 16807 % 2147483647; const j = s % (i + 1); [lines[i], lines[j]] = [lines[j], lines[i]]; }
+    return `<div class="blk pz" id="${k}"><p>${md(b.task)}</p><ol>${lines.map((x) => `<li data-i="${x.i}"><button class="sm" data-up aria-label="Move up">↑</button><button class="sm" data-down aria-label="Move down">↓</button><button class="sm" data-drop>Remove</button><code>${esc(x.l)}</code></li>`).join('')}</ol>` +
+      `<div class="ctl"><button data-check="${k}">Check</button><span class="say" aria-live="polite"></span></div></div>`;
+  },
+  sources: (b) => `<ol class="blk">${b.items.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a> <span class="lvl">${esc(s.kind)}</span> <small>checked ${esc(s.checked)}</small></li>`).join('')}</ol>`,
+  links: (b) => `<ul class="blk">${b.items.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a> — ${esc(s.by)}, ${esc(s.year)} <span class="lvl">${esc(s.level)}</span><br>${md(s.what)}</li>`).join('')}</ul>`,
+  glossary: (b) => `<dl class="blk">${b.items.map((g) => `<dt>${esc(g.term)}</dt><dd>${md(g.def)}</dd>`).join('')}</dl>`,
+};
+document.title = L.title;
+const route = L.route || [];
+document.getElementById('top').innerHTML = `<h1>${esc(L.title)}</h1><div class="meta">${esc(L.project)} · ${esc(L.date)}</div><p class="short">${md(L.short)}</p>` +
+  `<div><div class="route">${route.map((r, i) => `<button class="st" data-go="${i}"><b>${esc(r.label)}</b><small>${esc(r.idea)}</small><i class="${r.ok ? 'good' : 'bad'}">${esc(r.result)}</i></button>`).join('')}</div></div>`;
+document.getElementById('toc').innerHTML = L.sections.map((s) => `<a href="#${esc(s.id)}">${esc(s.title)}</a>`).join('');
+document.getElementById('main').innerHTML = L.sections.map((s) =>
+  `<section id="${esc(s.id)}"><h2>${esc(s.title)}</h2>${s.blocks.map((b) => (R[b.type] || ((x) => `<p>Unknown block: ${esc(x.type)}</p>`))(b)).join('')}</section>`).join('');
+
+const runCode = (code, out) => {
+  const src = `const log=(...a)=>postMessage(a.map(x=>typeof x==='string'?x:JSON.stringify(x)).join(' '));const console={log,error:log};try{${code}\n}catch(e){log(e.name+': '+e.message)}postMessage(null)`;
+  const w = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
+  const lines = [];
+  const done = () => { w.terminate(); out.hidden = false; out.textContent = lines.join('\n') || '(no output)'; out.classList.toggle('bad', /Error:/.test(out.textContent)); };
+  const t = setTimeout(() => { lines.push('Stopped after 2 seconds.'); done(); }, 2000);
+  w.onmessage = (e) => { if (e.data === null) { clearTimeout(t); done(); } else lines.push(e.data); };
+};
+const steps = {};
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('button');
+  if (!t) return;
+  if (t.dataset.copy) { navigator.clipboard?.writeText(document.getElementById(t.dataset.copy).innerText).then(() => { t.textContent = 'Copied'; }, () => { t.textContent = 'Select and copy'; }); }
+  if (t.dataset.run) runCode(document.getElementById(t.dataset.run).innerText, document.getElementById(t.dataset.run + 'o'));
+  if (t.dataset.tab) { const [k] = t.dataset.tab.split(/-(?=\d+$)/); const box = document.getElementById(k); box.querySelectorAll('[role=tab]').forEach((b) => b.setAttribute('aria-selected', b === t)); box.querySelectorAll(':scope > div[id]').forEach((d) => { d.hidden = d.id !== t.dataset.tab; }); }
+  if (t.dataset.go) { const tab = document.querySelector(`[data-tab$="-${t.dataset.go}"]`); if (tab) { tab.click(); tab.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } }
+  const q = t.closest('.q');
+  if (q && t.dataset.i != null) { const [ok, why] = JSON.parse(q.dataset.q)[t.dataset.i]; q.querySelectorAll('.opts button').forEach((b) => b.classList.remove('ok', 'no')); t.classList.add(ok ? 'ok' : 'no'); q.querySelector('.why').innerHTML = `<b>${ok ? 'Right.' : 'Not quite.'}</b> ${md(why)}`; }
+  if (t.dataset.step || t.dataset.reset) {
+    const k = t.dataset.step || t.dataset.reset; const box = document.getElementById(k); const texts = JSON.parse(box.dataset.steps); const nodes = box.querySelectorAll('.node');
+    steps[k] = t.dataset.reset ? -1 : Math.min((steps[k] ?? -1) + 1, nodes.length - 1);
+    nodes.forEach((n, i) => n.classList.toggle('on', i <= steps[k]));
+    box.querySelector('.say').innerHTML = steps[k] < 0 ? 'Press Step.' : `<b>${steps[k] + 1}/${nodes.length}</b> ${md(texts[steps[k]])}`;
+  }
+  const li = t.closest('.pz li');
+  if (li) { if ('up' in t.dataset && li.previousElementSibling) li.parentNode.insertBefore(li, li.previousElementSibling); if ('down' in t.dataset && li.nextElementSibling) li.parentNode.insertBefore(li.nextElementSibling, li); if ('drop' in t.dataset) { li.classList.toggle('out'); t.textContent = li.classList.contains('out') ? 'Keep' : 'Remove'; } }
+  if (t.dataset.check) {
+    const box = document.getElementById(t.dataset.check); const items = [...box.querySelectorAll('li')]; items.forEach((x) => x.classList.remove('bad'));
+    const kept = items.filter((x) => !x.classList.contains('out')); let bad = items.find((x) => x.dataset.i === '-1' && !x.classList.contains('out'));
+    if (!bad) bad = kept.find((x, i) => x.dataset.i !== String(i));
+    const removed = items.find((x) => x.dataset.i !== '-1' && x.classList.contains('out'));
+    if (bad) bad.classList.add('bad');
+    box.querySelector('.say').textContent = bad ? (bad.dataset.i === '-1' ? 'The marked line is a trap. Remove it.' : 'The marked line is not in the right place.') : removed ? 'A line that the code needs is removed. Keep it.' : 'Correct order.';
+  }
+});
+const bar = document.getElementById('bar');
+const links = [...document.querySelectorAll('#toc a')];
+const onScroll = () => {
+  const h = document.documentElement; bar.style.width = (100 * h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) + '%';
+  let cur = links[0]; for (const a of links) { const t = document.querySelector(a.getAttribute('href')); if (t && t.getBoundingClientRect().top < 120) cur = a; }
+  links.forEach((a) => a.classList.toggle('on', a === cur));
+};
+onScroll();
+addEventListener('scroll', onScroll, { passive: true });
+}
+</script>
+</body>
+</html>

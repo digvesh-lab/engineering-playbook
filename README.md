@@ -13,6 +13,7 @@ format.
 | work-flow guard | Claude Code hooks that enforce the work-flow gates and records; `install.sh --agent claude` adds them to `~/.claude/settings.json` (`--no-hooks` skips, `--uninstall` removes) | `adapters/claude/hooks` |
 | work-flow-progress | a Claude Code mod: a band that shows the progress of the work-flow run of the current session | `adapters/claude/mods/work-flow-progress` |
 | project-docs | a minimal `docs/` folder: 5 items, for agents and people | `skills/project-docs` |
+| teach | a plain-language lesson on a concept, library, or pattern that the code uses, with practice and spaced review | `skills/teach` |
 | skill-standards | the rules and a check script for writing a skill in this playbook | `skills/skill-standards` |
 
 ## Install
@@ -211,6 +212,31 @@ required.
 
 The docs change only when a decision, a run step, a main part, or a term
 changes. A bug fix or a new endpoint needs no docs change.
+
+## Teach
+
+The `teach` skill explains a concept that the agent put in the code and
+the developer does not know. Run `/teach` after a change to select from its
+new concepts, or `/teach <concept>` for one concept.
+
+The lesson is written in plain language, as a ladder: beginner (the
+problem without it, what it does, do you need it), intermediate (build a
+tiny version step by step, then the same steps in this project with
+`file:line`), and advanced (what breaks, and the rule that prevents it).
+Each section ends with a small multiple-choice question. Practice is code
+the learner runs in `~/learn/<concept>/`, with checks that print PASS or
+FAIL. Each part comes from a method with evidence
+(`skills/teach/reference/evidence.md`).
+
+`/teach review` asks questions about earlier concepts after 1, 3, 7, 21,
+and 60 days, from `~/learn/journal.md`.
+
+It uses a docs server such as Context7 when one is installed. For history
+and recent changes it uses a web search server such as Exa, or the host's
+own web search if none is installed. The page is a private artifact if the
+host has an artifact tool. If not, it is an HTML file in `~/learn/<concept>/`.
+The page design is a template in the skill. Each lesson writes only its
+content (`lesson.json`), so a lesson costs only its content.
 
 ## Skill standards
 
