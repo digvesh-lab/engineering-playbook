@@ -106,7 +106,7 @@ Use the strongest word that the evidence supports. Use the team word for
 | `build` passed, `test` not passed | built, not tested | built, checks still to run |
 | `test` passed | tested | working, and our checks pass |
 | a step is `redo` after a review | in rework after review round n | improving it after a quality check |
-| `review` passed | reviewed | checked by a second reviewer |
+| `review` passed | reviewed | checked by <who>: a named person, or an AI reviewer |
 | the branch is on the remote | pushed | saved to the shared code store |
 | a PR is open, merged, or closed | PR #n open, merged, or closed | waiting for approval, approved and added, or set aside |
 | CI failed on the PR | CI failing | an automatic check failed; we are fixing it |
@@ -133,35 +133,19 @@ Use the strongest word that the evidence supports. Use the team word for
 4. Remove each item that has no evidence. The update is done when each
    item has evidence.
 5. For the default audience, rewrite each item with `reference/plain-language.md`.
+   Use the evidence level there to choose how much each item can claim.
    Merge the items that serve one result into 1 line. Keep the evidence
    of each item for `detail=on`.
 
 ## Plain language
 
 For the default audience, read `reference/plain-language.md` before you
-rewrite the items. It gives the voice, the words to leave out, and examples.
+rewrite the items. It gives the voice, the honesty rules, the evidence
+level, the checks in plain words, and the template.
 
 ## Output
 
-For the default audience:
-
-```markdown
-## Update: <window start> to <now>
-
-<1 sentence: the most important result of the period>
-
-### Done
-- <result and why it matters>: <client word>
-
-### Next
-- <what we do next and what it gives>
-
-### What we need from you
-- <need>: <who gives it> - <what it unlocks>
-
-### Risks to know
-- <risk>: <its effect> - <what we do about it>
-```
+For the default audience, use the template in `reference/plain-language.md`.
 
 With `detail=on`, add a section "For the team" at the end. Use the team
 template below for it, without its heading.
@@ -183,8 +167,8 @@ For `audience=team`:
 Sources: git (<fetch result>), work-flow records (<n> runs), GitHub (<result>)
 ```
 
-- If a section is empty, write "none". For the default audience, leave
-  out an empty "What we need from you" or "Risks to know" section.
+- If a section is empty, write "none". For the default audience, follow
+  the empty-section rule in `reference/plain-language.md`.
 - Blockers that the team removes go in "Risks to know". Blockers that
   need the reader go in "What we need from you".
 - For `format=plain`, use the same sections with no markdown headings.
