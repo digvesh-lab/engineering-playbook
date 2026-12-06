@@ -27,20 +27,13 @@ The reader must know in 10 seconds what is done, what is next, and what you need
 
 Plain words must not make a claim stronger than the client word in "Status words".
 
-- Say what each check proves, in what a customer or the business sees.
-  Write "we deleted the data on purpose and the shop brought it back",
-  not "the restore test passed".
-- Say where the check ran: our machine, a test server, or the live server.
-  If no record says, write "where: not known".
-- Do not give a bare count. A number stands only next to what it covers.
-- Put in Done only work that is finished and that a check proved.
-  Work with a `redo` step, or changes not committed, goes in "In progress".
-- Keep "fixed" apart from "fixed and checked again".
+- Do not let 2 lines contradict each other. Something that runs only on
+  a test setup is not live. Read the whole update once for this before you print it.
 - Say who checked the work. Name a person only if a record names one.
   If the record says a subagent or an automated reviewer, write "an AI reviewer".
   Do not write "a second reviewer".
-- Put work that nobody tried in "Not tested yet". It is not a known problem.
-- If a risk has no owner in the records, write "nobody assigned".
+- Put in Done only work that is finished and that a check proved.
+  Work with a `redo` step, or changes not committed, goes in Next.
 - If a record line is too cryptic to translate with certainty, drop it.
   Do not guess what it means.
 
@@ -69,42 +62,36 @@ Use the most detail that the evidence found supports.
 | a speed or load test | "<what> stays fast with <how much load>." |
 | lint, types, or build | leave it out for a client |
 
-For a check that is not in the table, say in 1 sentence what it proves, or leave it out.
-Use "what they cover" only when a record says what it covers. If not, write
-"our automatic checks pass" and nothing more.
+Use the table for wording only. A check is 1 short clause inside its item,
+not an item of its own. For a check that is not in the table, say in a few
+words what it proves, or leave it out. Use "what they cover" only when a
+record says what it covers. If not, write "our checks pass" and nothing more.
 
 ## Template
 
-Show at most 5 results in Done. Put the rest in "For the team" with `detail=on`.
+Write 1 item for each deliverable, not 1 item for each check.
 
 ```markdown
-## Update: <window start> to <now> (<time zone>)
-
-**Where we are:** <part n of m and what comes next, from the state file's list of pieces>
+## Update: <window start> to <now>
 
 <1 sentence: the most important result of the period>
 
 ### Done
-- <result and why it matters>: <what the check proved, where it ran, who checked it>
-
-### In progress
-- <what>: <how far it is, and what is still to check>
+- <deliverable>. <what it does and why it matters>. <the check in 1 clause, and who checked it>.
 
 ### Next
-- <what we do next and what it gives>
+- <what we do next and what it gives>. Unfinished work goes here, with what is still to do.
 
 ### What we need from you
-- <need>: <who gives it> - <what it unlocks>
-
-### Not tested yet
-- <what>: <when we test it>
+- <need>. <who gives it>. <what it unlocks>.
 
 ### Risks to know
-- <risk>: <its effect> - <what we do about it, or "nobody assigned">
+- <risk>. <its effect>. <what we do about it>.
 ```
 
-- "Where we are": write it only if a state file lists the pieces by name.
-  If it only gives a range such as "S0a..S13", write "part of a larger plan".
-  If there is no plan, leave the line out. Do not count or name pieces from other files.
-- Leave out an empty "In progress", "What we need from you", "Not tested yet",
-  or "Risks to know" section. Write "none" in an empty Done or Next.
+- Add a line "Where we are: <part n of m>" after the heading only if a state
+  file lists the pieces by name. If not, leave it out.
+- Work that runs only on a test setup goes in 1 line in "Risks to know":
+  what is not tried yet, and when we try it.
+- Leave out an empty "What we need from you" or "Risks to know" section.
+  Write "none" in an empty Done or Next.
