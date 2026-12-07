@@ -79,6 +79,7 @@ withdrawn, run the command again with the new name.
 /work-flow feedback [slug]
 /work-flow status
 /work-retro
+/work-standup [since=<date>] [run=<slug>]
 ```
 
 The task is an issue number or URL, pasted text, or a sentence.
@@ -111,6 +112,8 @@ it, switch `research`), `work-prototype` (a flowchart, HTML UI variants, or a
 clickable logic demo of the options; `work-propose` calls it when the options
 differ in what the user sees, switch `prototype`), `work-route` (which model tier and which subagent does each
 part), `work-retro` (finds mistakes of the workflow that repeat),
+`work-standup` (a yesterday, today, and blockers update from git, the run
+records, and GitHub when `gh` is available; changes nothing),
 `work-borrow-update` (updates the borrowed method files).
 
 The contract is `skills/work-flow/SKILL.md`. Each step skill obeys it.
