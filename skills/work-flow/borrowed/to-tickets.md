@@ -1,4 +1,4 @@
-<!-- source: mattpocock/skills/skills/engineering/to-tickets/SKILL.md @ 4ae2317ddb22b046e26455e4f9c9b3aaaf62212d, 2026-10-31. Do not edit. -->
+<!-- source: mattpocock/skills/skills/engineering/to-tickets/SKILL.md @ 3e16bfae7f8810fc16e49adce5e7fe0773c79762, 2026-12-06. Do not edit. -->
 
 # To Tickets
 
@@ -79,9 +79,9 @@ Do NOT close or modify any parent issue.
 
 <issue-template>
 
-## Parent
+## Parent (optional)
 
-A reference to the parent issue on the tracker (if the source was an existing issue, otherwise omit this section).
+The parent issue's title followed by its reference on the tracker.
 
 ## What to build
 

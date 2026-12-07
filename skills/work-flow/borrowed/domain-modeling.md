@@ -1,4 +1,4 @@
-<!-- source: mattpocock/skills/skills/engineering/domain-modeling/SKILL.md @ 4ae2317ddb22b046e26455e4f9c9b3aaaf62212d, 2026-10-31. Do not edit. -->
+<!-- source: mattpocock/skills/skills/engineering/domain-modeling/SKILL.md @ 3e16bfae7f8810fc16e49adce5e7fe0773c79762, 2026-12-06. Do not edit. -->
 
 # Domain Modeling
 
@@ -6,7 +6,7 @@ Actively build and sharpen the project's domain model as you design. This is the
 
 ## File structure
 
-Most repos have a single context:
+Most repos have a single [bounded context](https://martinfowler.com/bliki/BoundedContext.html), in the DDD sense:
 
 ```
 /
