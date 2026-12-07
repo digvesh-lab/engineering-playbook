@@ -15,7 +15,7 @@ operate the system, and what the terms mean.
 docs/
   README.md        what the system is, how to run it, where things are
   architecture.md  one page: the main parts, the data flow, the external systems
-  decisions/       one short file for each decision; never rewritten
+  decisions/       one short file for each decision that is still true
   runbooks.md      deploy, rollback, and incident steps
   glossary.md      each domain term and its one meaning
 ```
@@ -34,8 +34,9 @@ Nothing else, unless the user asks. Templates: `references/templates.md`.
   `src/auth/` or `package.json` scripts.
 - **Each fact has a source.** Give the path or the command that proves it.
   If you cannot verify a fact, leave it out.
-- **A decision record is never rewritten.** A new decision gets a new file
-  that names the old one.
+- **Only decisions that are still true stay.** Agents read every record
+  as current. A reversal gets a new file. Its Rejected list names the old
+  approach and why it was dropped. Delete the old file: git keeps it.
 - **No placeholder text.** A section with nothing true to say is removed.
 
 ## When to update
@@ -46,7 +47,7 @@ does one of these:
 | The change | Update |
 | ---------- | ------ |
 | adds, removes, or replaces a main part or an external system | `architecture.md` |
-| takes a design decision, or reverses one | a new file in `decisions/` |
+| takes a design decision, or reverses one | a new file in `decisions/`; a reversal deletes the old file |
 | changes how to run, deploy, roll back, or configure | `README.md` or `runbooks.md` |
 | adds a domain term, or changes its meaning | `glossary.md` |
 

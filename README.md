@@ -201,7 +201,7 @@ agents and for people.
 docs/
   README.md        what the system is, how to run it, where things are
   architecture.md  one page: the main parts, the data flow, the external systems
-  decisions/       one short file for each decision; never rewritten
+  decisions/       one short file for each decision that is still true
   runbooks.md      deploy, rollback, and incident steps
   glossary.md      each domain term and its one meaning
 ```
