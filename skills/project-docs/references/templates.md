@@ -45,7 +45,7 @@ Part of `project-docs`. Remove each line that has nothing true to say.
 ```markdown
 # NNNN: <decision in one line>
 
-Date: YYYY-MM-DD · Replaces: <NNNN or none>
+Date: YYYY-MM-DD · Replaces: <NNNN (deleted, see git) or none>
 
 ## Context
 <The problem and the constraint, in a few sentences.>
@@ -54,7 +54,7 @@ Date: YYYY-MM-DD · Replaces: <NNNN or none>
 <What was chosen.>
 
 ## Rejected
-- <option>: <why not>
+- <option>: <why not; for a reversal, the old approach: "we did X and dropped it because Y">
 
 ## Consequences
 - <what is now easier, and what is now harder>
