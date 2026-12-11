@@ -29,6 +29,9 @@ user approves a solution.
    - the test plan: the proof for the task type, the edge cases, and the test
      seams (where the tests meet the code). Each acceptance criterion needs
      a test. Prefer existing seams, at the highest level, and as few as possible.
+     If the project has no test setup, name the check script and the
+     real-run steps. Name no test files. See "No test setup" in
+     `reference/checks.md` of `work-flow`.
    - how to undo it after a merge
    - the size, from the behaviour and the contracts that change, not from
      the file count:

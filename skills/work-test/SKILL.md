@@ -11,6 +11,11 @@ change test files. Change product code only to fix a defect that this step finds
 The build step proved that the change works one time. This step looks for
 the cases where it fails.
 
+If the project has no test setup (see "No test setup" in
+`reference/checks.md` of `work-flow`), add no test files. Items 1 to 3 use
+the check script and the real run. Item 5 does not apply. An edge case that
+you cannot run is `unverified`.
+
 ## Do
 
 1. **Proof.** Run the proof for the task type again. Confirm that it tests

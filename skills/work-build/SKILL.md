@@ -36,6 +36,9 @@ When a loop comes back to this step, go to "Do" on the existing branch.
    - **refactor**: if tests do not cover the behaviour, write them against
      the current code and see them pass. Then change the code.
    - **feature**: write a test for each acceptance criterion with the code.
+   - **no test setup** in the project: write the proof as a check script
+     in the run folder, not as a test. Add no test framework or test files
+     (see "No test setup" in `reference/checks.md` of `work-flow`).
 2. Write the approved solution and nothing more. Apply the lessons from memory.
 3. In a review loop: fix the blocking findings one at a time. Record which
    commit answers which finding.
@@ -64,7 +67,7 @@ Switch: `build.commit`. On auto, pass only if:
 
 - the checks pass against the baseline
 - only files in the scope changed
-- the proof for the task type exists and passes; for a bug, you saw the test fail before the fix
+- the proof for the task type exists and passes; for a bug, you saw the test (or the check script) fail before the fix
 
 Commit as the contract says. Message: the convention of the repository, or
 `<type>: <what changed> (<ref>)`.
