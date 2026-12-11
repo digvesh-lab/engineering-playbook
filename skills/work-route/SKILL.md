@@ -294,7 +294,8 @@ that installs only skills does not install them.
 ## Records
 
 - State file: for each step part, the subagent, the tier, the number of
-  calls, and each tier change with its signal. Work done inline gets a
+  calls, the start and end time (see "Times" in `reference/state-file.md`
+  of `work-flow`), and each tier change with its signal. Work done inline gets a
   line too: `inline (<reason>)`. A step does not pass while its routing
   line is missing.
 - `work-ship` report: a table of the same. Exact token numbers are in the
