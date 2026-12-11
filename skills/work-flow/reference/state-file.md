@@ -92,6 +92,7 @@ steps:               # pending | passed (user) | passed (auto: <reason>) | passe
 ## Research (each call: question, findings with labels and links, answer, gaps)
 ## Requirements (goal, acceptance criteria, out of scope, open questions)
 ## Options and approved solution (with file list and test plan)
+## Plan in plain words (now, change, risk, how we will know it works)
 ## Prototype (each call: question, shape, files, variants, chosen, settled)
 ## Check baseline
 ## Phase log (each attempt, also the failed attempts)

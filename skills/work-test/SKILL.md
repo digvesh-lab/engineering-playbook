@@ -71,6 +71,11 @@ Show this table. Ask: "Here are the test results. Commit the added tests and con
 | Coverage of changed lines | | |
 | Real run | | |
 
+Then show the "How we will know it works" list from the plan in plain
+words. Mark each line `checked` (name the test or the run), or `not
+checked` (give the reason). Add 1 line in the same form for each edge case
+that a new test covers.
+
 Switch: `test`. On auto, pass only if:
 
 - the checks pass against the baseline, with no new flaky test
