@@ -9,7 +9,9 @@ Part of the `work-flow` contract. The rules in `SKILL.md` have priority.
 - **Baseline.** Run the checks on the new branch before any change. Record
   each failure as pre-existing. "The checks pass" means: no failure that is
   not in the baseline. Do not fix or hide a baseline failure. List it under
-  "Open items".
+  "Open items". The baseline can start early, as a speculative proxy on the
+  commit that the branch will start from (see `reference/concurrency.md`
+  in `work-route`). It is the baseline only if the branch starts from that commit.
 - **Flaky tests.** If a test fails and then passes on a second run, record
   it as flaky. Run it 2 more times. A flaky test is not proof.
 - **Order.** Run the tests for the changed files first.

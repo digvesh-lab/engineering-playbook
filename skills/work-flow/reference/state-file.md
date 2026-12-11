@@ -79,6 +79,7 @@ budgets: {tries: 3, rounds: 2}
 risk: low | high (<reason>)
 size: small | medium | large      # from work-propose; medium until then
 cost: balanced
+parallel: auto                    # or the user's upper limit N
 models: {fast: , standard: , strong: , top: }
 main-model: <model of this session> (recommended: <tier>; user chose: <...>)
 routing: active | not active (<reason>)
@@ -101,7 +102,7 @@ steps:               # pending | passed (user) | passed (auto: <reason>) | passe
 ## Prototype (each call: question, shape, files, variants, chosen, settled)
 ## Check baseline
 ## Phase log (each attempt, also the failed attempts; each step: start and end time)
-## Routing log (step part, subagent, tier, calls, start and end time, each tier change and its signal)
+## Routing log (step part, subagent, tier, calls, start and end time, each tier change and its signal; each proxy task: proxy or speculative, commit, used or discarded)
 ## Test results
 ## Review findings and rounds
 ## Disagreements (the user's choice against the recommendation, and the evidence)

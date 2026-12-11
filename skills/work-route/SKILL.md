@@ -291,6 +291,17 @@ that installs only skills does not install them.
    `work-ship`).
 7. Obey each token rule that does not need a subagent.
 
+## Concurrency and proxy tasks
+
+Read in parallel, write in series. Slow read work and check runs go to
+proxy tasks: background subagents that the orchestrator does not wait for.
+While the user answers a step question, a speculative proxy prepares the
+next step. A proxy return is evidence; it never passes a step. Lanes, the
+proxy for each step, and the validity rules: `reference/concurrency.md`
+(in the `work-route` skill folder). The orchestrator decides how many
+proxies run at the same time (`parallel=auto`). The user can set an upper
+limit with `parallel=N`; `parallel=1` turns concurrency off.
+
 ## Records
 
 - State file: for each step part, the subagent, the tier, the number of
