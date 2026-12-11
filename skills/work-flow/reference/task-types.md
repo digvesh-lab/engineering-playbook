@@ -13,6 +13,10 @@ Part of the `work-flow` contract. The rules in `SKILL.md` have priority.
 | docs | what is missing or wrong | the docs agree with the code | `docs` |
 | question | the question, and the decision that the answer is for | an answer in which each claim has evidence (`file:line`, a command and its output, a measurement, or a link), and the unknowns | none |
 
+If the project has no test setup, each test in this table becomes a check
+script in the run folder (see "No test setup" in `reference/checks.md`).
+The `tests` type is the exception: adding tests is its task.
+
 A `question` is an investigation, an estimate, a review, or a comparison
 that changes no code. The run ends after `work-assess` with the answer. It
 makes no branch, no commit, and no pull request. `work-memory` records its

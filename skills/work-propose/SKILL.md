@@ -29,6 +29,9 @@ user approves a solution.
    - the test plan: the proof for the task type, the edge cases, and the test
      seams (where the tests meet the code). Each acceptance criterion needs
      a test. Prefer existing seams, at the highest level, and as few as possible.
+     If the project has no test setup, name the check script and the
+     real-run steps. Name no test files. See "No test setup" in
+     `reference/checks.md` of `work-flow`.
    - how to undo it after a merge
    - the size, from the behaviour and the contracts that change, not from
      the file count:
@@ -60,6 +63,27 @@ user approves a solution.
    Say whether `delivery: single` or `delivery: stacked` fits better (see
    `reference/tickets.md` in `work-flow`). Publish nothing in this part.
 11. Write all the options to the state file.
+12. Write the plan in plain words for the recommended option (see "Plan in
+    plain words").
+
+## Plan in plain words
+
+The user must understand the plan without reading code. Write it for the
+recommended option, in at most 12 lines:
+
+- **Now**: what is wrong or missing, in 1 or 2 sentences.
+- **Change**: what we change, and what the user or the client sees after it.
+- **Risk**: what can go wrong, and how the plan stops it.
+- **How we will know it works**: 1 line for each test-plan item and each
+  acceptance criterion. Use the form "When <situation>, <result>."
+  Say if a line is checked by hand and not by a test.
+
+Use the voice and the Honesty rules of
+`work-standup/reference/plain-language.md`. If that file is not there,
+use everyday words, short sentences, and no file, function, or tool names.
+Write it to "Plan in plain words" in the state file. Show it before the
+options, on manual and on auto. `work-test` marks each "How we will know
+it works" line.
 
 ## End of step
 

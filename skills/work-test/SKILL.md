@@ -11,6 +11,11 @@ change test files. Change product code only to fix a defect that this step finds
 The build step proved that the change works one time. This step looks for
 the cases where it fails.
 
+If the project has no test setup (see "No test setup" in
+`reference/checks.md` of `work-flow`), add no test files. Items 1 to 3 use
+the check script and the real run. Item 5 does not apply. An edge case that
+you cannot run is `unverified`.
+
 ## Do
 
 1. **Proof.** Run the proof for the task type again. Confirm that it tests
@@ -65,6 +70,11 @@ Show this table. Ask: "Here are the test results. Commit the added tests and con
 | All checks against the baseline | | |
 | Coverage of changed lines | | |
 | Real run | | |
+
+Then show the "How we will know it works" list from the plan in plain
+words. Mark each line `checked` (name the test or the run), or `not
+checked` (give the reason). Add 1 line in the same form for each edge case
+that a new test covers.
 
 Switch: `test`. On auto, pass only if:
 

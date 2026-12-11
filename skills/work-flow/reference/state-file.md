@@ -14,7 +14,7 @@ Part of the `work-flow` contract. The rules in `SKILL.md` have priority.
   says so.
 - **Rewrite in place.** Put each new fact in the section that it belongs
   to. Replace what it makes wrong. Do not add dated sections. The phase
-  log gets 1 line for each event: date, step, what happened, commit.
+  log gets 1 line for each event: date and time, step, what happened, commit.
 - **Keep it short.** Keep the file at about 200 lines or fewer. If a section
   gets long, keep the conclusion and its evidence references, and move the
   rest to `<slug>.notes.md` next to it. Skills do not read the notes file
@@ -30,6 +30,11 @@ Part of the `work-flow` contract. The rules in `SKILL.md` have priority.
   stop (see Hard stops in `SKILL.md`). Write or replace the `session:` line
   with the current session; remove it if there is no id. Show the switches.
   Continue from the first step that did not pass.
+- **Times.** Write each time as `date -Iseconds` gives it, in the
+  local time zone. Get it from the clock with that command. Never estimate
+  a time. A step's start is when it begins; its end is when it passes. Time
+  that waits for the user's answer is in the step line, as `wait: <minutes>`,
+  so that `work-retro` can compare the agent's time and the user's time.
 - **Session id.** The id that the host gives this session. If the host has
   no id but has a scratchpad path `.../<uuid>/scratchpad`, use that uuid.
   Write the line as `session: <id>` with nothing after the id. If there is
@@ -93,10 +98,11 @@ steps:               # pending | passed (user) | passed (auto: <reason>) | passe
 ## Research (each call: question, findings with labels and links, answer, gaps)
 ## Requirements (goal, acceptance criteria, out of scope, open questions)
 ## Options and approved solution (with file list and test plan)
+## Plan in plain words (now, change, risk, how we will know it works)
 ## Prototype (each call: question, shape, files, variants, chosen, settled)
 ## Check baseline
-## Phase log (each attempt, also the failed attempts)
-## Routing log (step part, subagent, tier, calls, each tier change and its signal; each proxy task: proxy or speculative, commit, used or discarded)
+## Phase log (each attempt, also the failed attempts; each step: start and end time)
+## Routing log (step part, subagent, tier, calls, start and end time, each tier change and its signal; each proxy task: proxy or speculative, commit, used or discarded)
 ## Test results
 ## Review findings and rounds
 ## Disagreements (the user's choice against the recommendation, and the evidence)

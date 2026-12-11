@@ -27,6 +27,23 @@ Part of the `work-flow` contract. The rules in `SKILL.md` have priority.
   check 4 fails, start the fix loop in the phase that made the failure.
   The first attempt is to undo its last change. Each review round runs
   checks 2 to 4 again.
+- **No test setup.** The project has no test setup when it has no test
+  runner (package scripts, Makefile, CI config, a test dependency) and no
+  test files. A project that has tests, but none for this area, is not this
+  case: add the tests. With no test setup:
+  - Do not add a test framework, a test dependency, or test files. That is
+    a project decision outside the scope.
+  - The proof is a check script or exact steps in the run folder
+    (`.agents/work-flow/runs/<slug>/`), never committed, plus the real run.
+    A bug proof must still fail before the fix and pass after it.
+  - Lint, type-check, and build are still the checks, if they exist.
+  - In the test plan, say the cost: no test stays in the repository, so a
+    later change can break this one with no warning.
+  - Recommend a test setup one time for each repository. Ask: "This project
+    has no tests. Do you want an enhancement issue to add a test setup?"
+    This question is never auto. On yes, create it with the rules in
+    `reference/tickets.md`. Record `tests: none` and the answer in
+    `project.md` (see `work-memory`). Do not ask again unless the user asks.
 - **No weaker checks.** Do not delete, skip, or loosen a test. Do not edit a
   snapshot or a lint rule to agree with new output. The only exception is
   an approved solution that says so.
