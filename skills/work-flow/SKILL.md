@@ -8,7 +8,7 @@ description: Contract and start point for coding work done as a chain of skills 
 This skill is the contract. The step skills do the work and obey this file.
 
 ```
-/work-flow <task> [preset] [step:manual|auto ...] [tries=N] [rounds=N] [cost=...] [env:...]
+/work-flow <task> [preset] [step:manual|auto ...] [tries=N] [rounds=N] [cost=...] [parallel=auto|N] [env:...]
 /work-flow resume [slug]      continue a run (no slug: list the runs and ask which)
 /work-flow feedback [slug]    bring PR comments or CI failures into the loop
 /work-flow status             list the runs and their state
@@ -283,6 +283,11 @@ Detail: `reference/environments.md`.
 
 Good work is first. Cheap work is second. Cost never makes a quality rule
 weaker. `work-route` has the rules. Read it at the start of each run.
+
+Speed comes from concurrency, not from fewer steps. Read work runs in
+parallel proxy tasks. While the user answers a question, a speculative
+proxy prepares the next step. Only 1 agent edits a work tree at a time.
+See "Concurrency and proxy tasks" in `work-route`.
 
 ## Borrowed skills
 
