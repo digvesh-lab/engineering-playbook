@@ -49,9 +49,8 @@ candidates.
 
 ## Find
 
-If `borrowed/retro.md` (in the `work-flow` skill folder) exists, use its
-categories. The contract has priority (see Borrowed skills in `work-flow`).
-If it does not exist, use these:
+Use these categories. For the environment of the agent (instruction files,
+checks, tools), the user runs `work-env-retro`.
 
 | Category | The question |
 | -------- | ------------ |

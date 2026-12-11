@@ -1,4 +1,4 @@
-<!-- source: mattpocock/skills/skills/productivity/grilling/SKILL.md @ 3e16bfae7f8810fc16e49adce5e7fe0773c79762, 2026-12-06. Do not edit. -->
+<!-- source: mattpocock/skills/skills/productivity/grilling/SKILL.md @ de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e, 2026-12-10. Do not edit. -->
 
 Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
 
@@ -24,4 +24,4 @@ Each round the user answers reshapes the tree: settled decisions push the fronti
 
 Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), dispatch a sub-agent with a fresh context window to find it; don't ask the user for anything you could look up yourself. The _decisions_ are the user's: put each to them and wait.
 
-The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.
+The session is done when the frontier is empty: every branch of the design tree visited, every fact looked up, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.
