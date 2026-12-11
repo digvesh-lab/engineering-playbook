@@ -11,7 +11,7 @@ in `borrowed/`. `borrowed/LOCK.md` lists them and the source commit of each.
 | work-grill | `grilling.md`, `domain-modeling.md`, `to-spec.md` | the interview, the glossary and decision records, the spec |
 | work-propose | `to-tickets.md` | the split of large work and the form of a ticket |
 | work-prototype | `prototype.md` (with `prototype/UI.md`, `prototype/LOGIC.md`) | the UI variants and the logic demo |
-| work-retro | `retro.md` | the categories of improvement |
+| work-env-retro | `retro.md` | the environment retro: categories and method |
 | work-build | `tdd.md` | the test-first loop |
 | work-review | `code-review.md` | the review |
 | skill-standards | `writing-for-agents.md` | the general method of writing for agents |
