@@ -51,9 +51,14 @@ No switch sets the depth. The user can ask for a different depth. Record the use
 
 ## The questions
 
-Ask only the questions of the kinds that the source has. Skip a question
-that cannot change the design, and record nothing for it. If 2 sources
+Ask only the questions of the kinds that the source has. If 2 sources
 share a kind and an answer, ask the question 1 time.
+
+Skip a question without a mark (`*`) that cannot change the design, and
+record nothing for it. Do not skip a core question (`*`). For each core
+question, record 1 line: a fact with its source, an assumption with a
+guard, or `n/a: <reason>`. No sample and no document is not a reason for
+`n/a`. Then write an assumption.
 
 **Outside data** (feeds, filings, uploads, scraped pages, partner files)
 
@@ -78,7 +83,7 @@ share a kind and an answer, ask the question 1 time.
 
 - `*` What occurs on a timeout, a rate limit, a partial failure, or an error that looks like a success?
 - `*` Is a call safe to repeat? What does a retry do to the other side?
-- `*` Which version do we call, and when does it end? What can change with no notice?
+- `*` Which version and endpoint do we call? When does that version end, and how does the vendor tell us? Pin the version in the code.
 - How does the system page, sort, and filter? Is the data eventually consistent?
 - How does the sandbox differ from production?
 - What does each call cost, and what is the quota?
@@ -97,13 +102,15 @@ share a kind and an answer, ask the question 1 time.
 
 - `*` Which time zone does each timestamp use? Which time zone does the user mean?
 - `*` Which calendar applies: the fiscal year, the start of the week, business days, holidays?
-- `*` Which date decides: the event, the filing, or the processing date? What occurs to a record that arrives after its period is closed?
+- `*` Which date decides: the event, the filing, or the processing date?
+- `*` A report for a past period is already out. Then a late record for that period arrives. Do we change the old numbers, or count the record in the current period? Who must know?
 - What occurs at a daylight-saving change, at the end of a month, and on 29 February?
 - Which rules or prices change on a date? Can a record be backdated?
 
 **Identity** (names, companies, codes, currencies, languages)
 
-- `*` How can 1 real thing show as 2 records (2 channels, a re-send, a new id), or 2 real things as 1 record?
+- `*` Can the same real event reach us from more than 1 source (a second exchange, feed, or partner)? What links the copies?
+- `*` How can 1 real thing show as 2 records (a re-send, a new id), or 2 real things as 1 record?
 - `*` Which spellings and forms occur: initials, titles, case, accents, transliteration, abbreviations, old names?
 - `*` Which identifier is stable? Who issues it? Can it change or be used again?
 - Which units and currencies occur? Who converts them, and at which rate and date?
@@ -136,9 +143,9 @@ assumption visible. Use the guard of the kind:
 | ---- | ----- |
 | Outside data | validate at the boundary; put a record that breaks the assumption in a quarantine queue with a count; never drop it |
 | Outside rules | keep the rule values in config with an effective date and a source link; test the examples of the rule document |
-| Outside systems | a timeout and a bounded retry with an idempotency key; a contract test on a recorded response; an alert on an unknown status or field |
+| Outside systems | a timeout and a bounded retry with an idempotency key; the version pinned in 1 constant; a contract test on a recorded response; an alert on an unknown status, field, or deprecation header |
 | People and processes | a version check for 2 editors at once; undo or a confirmation; an audit log; a usage count after release |
-| Time | store UTC and the source time zone; keep calendar values in config; test each boundary date |
+| Time | store UTC and the source time zone; keep calendar values in config; test each boundary date; a rule and a test for a late record in a closed period |
 | Identity | keep the raw value; match with a score; send an unsure match to review; never merge below the threshold |
 
 If no guard can make a wrong guess visible, and the risk is high, ask the
