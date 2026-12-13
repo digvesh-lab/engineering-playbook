@@ -31,7 +31,9 @@ not verified, and what did not reach the goal. If there is nothing, say so.
 
 ## Before the push
 
-1. Run `git fetch`. If the base branch moved:
+1. Run `git fetch`. If the state file records `remote: none`, skip the
+   fetch and the push. Write the report, say that there is no remote, and
+   go to step 12. If the base branch moved:
    - no conflict: put a note in the report and continue
    - conflict: hard stop. A rebase rewrites history and a merge adds a merge
      commit. Ask the user which one they want.
