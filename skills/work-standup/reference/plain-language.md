@@ -25,7 +25,7 @@ The reader must know in 10 seconds what is done, what is next, and what you need
 
 ## Honesty
 
-Plain words must not make a claim stronger than the client word in "Status words".
+Plain words must not make a claim stronger than the client word in "Status words" in the `work-standup` `SKILL.md`.
 
 - Do not let 2 lines contradict each other. Something that runs only on
   a test setup is not live. Read the whole update once for this before you print it.
