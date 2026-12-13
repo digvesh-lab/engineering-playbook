@@ -31,6 +31,10 @@ When a loop comes back to this step, go to "Do" on the existing branch.
 
 ## Do
 
+Before the first edit, split the approved file list into slices. Label each
+`mechanical` or `judgment` in the state file. The rules are in "Build slices"
+in `reference/tiers.md` of `work-route`.
+
 1. Write the proof first, where the type permits it:
    - **bug**: write the failing test. Run it. Record the failure. Then write the fix.
    - **refactor**: if tests do not cover the behaviour, write them against
