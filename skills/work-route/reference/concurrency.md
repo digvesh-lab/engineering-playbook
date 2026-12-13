@@ -67,6 +67,7 @@ read or check lane.
 | ------------------ | ---------------- | ---------------- |
 | recall runs | assess: find the files, read git history, find a reproduction command | always (it reads only) |
 | the user answers the assess question | explain: check the area note; grill: read the code for the open questions | the verdict is `go` and the type did not change |
+| the user answers the assess question | grill: collect samples, docs, and `sources.md` notes for each outside source (only for depth `light` or `full`) | the source list did not change |
 | the user answers the propose question | the check baseline on the commit that the branch will start from; the callers of each file in the scope of the recommended option | the branch starts from the same commit; the user selected that option |
 | a worker builds slice N | the callers and edge cases for the test step (read only, on the base commit) | the approved file list did not change |
 | the worker writes tests | nothing in the check lane of that tree | - |

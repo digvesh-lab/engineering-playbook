@@ -32,6 +32,10 @@ user approves a solution.
      If the project has no test setup, name the check script and the
      real-run steps. Name no test files. See "No test setup" in
      `reference/checks.md` of `work-flow`.
+   - the guard for each assumption in "Outside sources" of the state file
+     (see "Guards" in `reference/outside-sources.md` of `work-flow`). Put
+     each guard in the file list and give it a test. An option with no guard
+     for an assumption is not complete.
    - how to undo it after a merge
    - the size, from the behaviour and the contracts that change, not from
      the file count:
@@ -51,7 +55,8 @@ user approves a solution.
    Use the variant that the user chose in the recommendation.
 8. Measure each data rule. A rule that classifies, matches, merges, or
    skips records must be run against the data before it is an option or an
-   acceptance criterion. Give the count of records it hits and the cases
+   acceptance criterion. Rules on names, identifiers, dates, and time zones
+   are data rules. Give the count of records it hits and the cases
    that break it. If the data cannot be read in this step, label the rule
    `unverified` and make the measurement the first build task.
 9. Recommend one option. Give the reason. The recommendation is the option
@@ -73,7 +78,8 @@ recommended option, in at most 12 lines:
 
 - **Now**: what is wrong or missing, in 1 or 2 sentences.
 - **Change**: what we change, and what the user or the client sees after it.
-- **Risk**: what can go wrong, and how the plan stops it.
+- **Risk**: what can go wrong, and how the plan stops it. Name each
+  assumption about an outside source in plain words, and what shows that it is wrong.
 - **How we will know it works**: 1 line for each test-plan item and each
   acceptance criterion. Use the form "When <situation>, <result>."
   Say if a line is checked by hand and not by a test.
@@ -105,6 +111,7 @@ Switch: `propose`.
   - it is in the size limit of the switch (default `size<=medium`)
   - it was not rejected in an earlier run
   - it is not split with `delivery: stacked`
+  - each assumption in "Outside sources" has a guard and a test
 - `propose:auto(upgrade)`: pass also for a recommended Upgrade option. Only
   the user sets this. Without it, auto asks about each Upgrade option.
 

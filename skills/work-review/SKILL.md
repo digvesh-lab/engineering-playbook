@@ -68,6 +68,9 @@ The checklist, the grades, and the score table in this skill always apply.
 8. **Fit.** Agrees with the approved solution and the design. No duplicate
    helper. Consistent names and style.
 9. **What is left.** Debug output, dead code, old comments.
+10. **Outside sources.** Each assumption in "Outside sources" of the state
+    file has its guard and its test in the diff. A guard must not drop data
+    silently. A missing guard is `blocking`.
 
 If clean or prune changed something, do the real run from `work-test` (item 6) again.
 

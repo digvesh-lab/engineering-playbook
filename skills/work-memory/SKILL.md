@@ -19,6 +19,7 @@ Folder: `.agents/work-flow/memory/`
 | `decisions.md` | 1 line for each decision record (date, title, path); full text only for small decisions | 60 entries |
 | `index.md` | 1 line for each run: date, slug, type, areas, outcome, branch or PR, summary, counts | 100 runs |
 | `areas/<area>.md` | how one part of the code works: explanation, flowchart, last 3 scores, gotchas, files, commit | 80 lines each |
+| `sources.md` | 1 entry for each outside source: kinds, owner, facts with date and evidence, open assumptions with guards, escaped bugs with the run | 60 entries |
 | `archive/` | entries that consolidation removed | no cap; never read on recall |
 
 - One fact on each line. Each entry has a date.
@@ -89,6 +90,7 @@ The size of memory must depend on the size of the project, not on its age.
 - 3 lessons
 - 2 decisions
 - 1 update for each area that the run touched
+- 1 update for each outside source that the run checked
 
 A small, low-risk run with no failed attempt, no finding, and no
 disagreement records only its index line.
@@ -130,6 +132,7 @@ and set `last-used`. A note that you read but did not use is not a use.
    If the folder was new in item 1, pass now.
 4. Read `project.md` and `preferences.md` in full.
 5. Find the areas that the task touches. Read those `areas/` files.
+   Search `sources.md` for the outside sources that the task names. Read only those entries.
 6. Search `index.md`, `decisions.md`, and `lessons.md` for the areas, the
    files, and the key terms of the task. Read only the entries that match.
    Do not read the archive.
@@ -170,6 +173,8 @@ Write draft entries from the state file:
   `work-retro` reads: `pf=<process failures> tries=<fix attempts>
   rounds=<review rounds> dis=<disagreements> asked=<questions on auto steps>`.
 - `areas/<area>.md`: the updated explanation, the new score, new gotchas.
+- `sources.md`: new facts and open assumptions. Store a sample as its shape
+  ("12 of 400 notices are supplements"), never the records.
 - `decisions.md`: the pointer to each decision record.
 - `lessons.md`: only lessons with a cause and a rule. Sources: each failed
   attempt, each review finding, each hard stop, each correction by the user.

@@ -67,7 +67,7 @@ Switch: `ship.pr`. On auto, pass only if the push succeeded.
 - Title and body: the form from Git standards in `work-flow`. The content
   is the task and its reference, the findings, the approved solution, the
   test results table, the scores, how to undo the change, and the open
-  items. `reference/git-defaults.md` in `work-flow` says which section
+  items. Add the assumptions about outside sources and their guards. `reference/git-defaults.md` in `work-flow` says which section
   gets which.
 - If the state file has an issue for this run, link it. Use `Fixes #<n>`
   only if the PR base is the default branch of the repository. For a

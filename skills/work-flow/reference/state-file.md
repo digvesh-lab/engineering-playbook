@@ -77,6 +77,8 @@ switches: {recall: auto, assess: manual, explain: manual, grill: manual,
 switch-source: <default | project instruction file at <base commit> | user instruction file for all projects | the user's message>
 budgets: {tries: 3, rounds: 2}
 risk: low | high (<reason>)
+outside: <n> sources, depth none | light | full (score <n>)   # from work-assess; see reference/outside-sources.md
+escaped: <kind> | n/a          # bugs only
 size: small | medium | large      # from work-propose; medium until then
 cost: balanced
 parallel: auto                    # or the user's upper limit N
@@ -97,6 +99,7 @@ steps:               # pending | passed (user) | passed (auto: <reason>) | passe
 ## Explanation and score
 ## Research (each call: question, findings with labels and links, answer, gaps)
 ## Requirements (goal, acceptance criteria, out of scope, open questions)
+## Outside sources (the source list; each answer and its source; A<n> assumptions with guards; questions for the domain owner)
 ## Options and approved solution (with file list and test plan)
 ## Plan in plain words (now, change, risk, how we will know it works)
 ## Prototype (each call: question, shape, files, variants, chosen, settled)
