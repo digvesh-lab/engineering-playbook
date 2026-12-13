@@ -13,16 +13,18 @@ approved solution in the state file.
 1. Look at the working tree. Apply the hard stop for changes that this run
    did not make (see Hard stops in `work-flow`). Never stash or discard
    them unless the user says so.
-2. Run `git fetch`. If `git remote` prints nothing, the repository has no
-   remote: skip the fetch, use the local `<base>` in item 4, and record
+2. Run `git fetch` first, and branch from the fetched `origin/<base>` in
+   item 4. If the fetch fails, stop and tell the user. Do not use the local
+   `<base>` instead. Only if `git remote` prints nothing (the repository has
+   no remote): skip the fetch, use the local `<base>` in item 4, and record
    `remote: none` in the state file.
 3. Name the branch with the form from Git standards in `work-flow`. The
    default is `<prefix>/<slug>`. The prefix is the one for the task type in
    `reference/task-types.md`: `feat`, not `feature`; `fix`, not `bug`.
    On manual (`build.branch`), ask: "Create branch `<prefix>/<slug>` from `<base>`?"
    On auto, create it and tell the user the name. If the name exists, add `-2`.
-4. Run `git switch -c <prefix>/<slug> origin/<base>` (with no remote:
-   `<base>`). Record the branch.
+4. Run `git switch -c <prefix>/<slug> origin/<base>` (only with
+   `remote: none`: `<base>`). Record the branch.
    With `delivery: stacked`, a later piece branches from the branch of the
    piece before it (see `reference/tickets.md` in `work-flow`).
 5. **Baseline**: run the checks before any change. Record the results
