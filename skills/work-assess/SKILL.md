@@ -32,15 +32,20 @@ Read the state file first.
      that each conclusion rests on, and what is not verified.
 7. Record `risk: low | high` and the reason (`reference/risk.md` in `work-route`).
    If you are not sure, record `high`.
-8. Give one verdict:
+8. List the outside sources: each input, rule, system, person, or clock
+   that the change touches and this repository does not control. Give each
+   its kinds and score the depth. Follow "The source list" in
+   `reference/outside-sources.md` of `work-flow`. For a bug, record `escaped:`.
+9. Give one verdict:
    - `go`: the work is necessary and clear.
    - `unclear`: something necessary is missing. List the questions. This
      includes "not reproduced on a permitted environment".
    - `no-go`: not necessary (done, by design, duplicate, or harmful).
    - `answered`: only for a `question`. The answer is in the state file.
-9. Write to the state file: type, base, summary, environment, risk, verdict,
-   evidence. Each evidence item has its source and its environment:
-   `file:line` with a short snippet, a command and its output, a commit, or a link.
+10. Write to the state file: type, base, summary, environment, risk, the
+    outside sources and the depth, verdict, evidence. Each evidence item
+    has its source and its environment: `file:line` with a short snippet,
+    a command and its output, a commit, or a link.
 
 Rules:
 
@@ -96,6 +101,13 @@ use the method in this skill.
 - You can write a script or a failing test to reproduce a bug. Keep it out
   of the tracked files in this step. `work-build` adds the test to the project.
 - Replace each secret with `<REDACTED>` before you show a command, an output, or a log line.
+
+## Outside sources in the background
+
+If the depth is `light` or `full`, start 1 proxy on the `fast` tier before
+you ask the step question. It collects real samples, docs, and `sources.md`
+notes for each source. `work-grill` uses its return. See "Speculative
+proxies for each step" in `work-route`.
 
 ## End of step
 

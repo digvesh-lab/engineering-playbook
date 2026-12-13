@@ -342,6 +342,7 @@ all of them at the start.
 | `reference/tickets.md` | the `tickets` switch is not `skip`, or a task has an issue |
 | `reference/git-defaults.md` | you name a branch, write a commit, a PR, or an issue, and neither the repository nor `git-standards` gives the form |
 | `reference/language.md` | you write the first report of a run |
+| `reference/outside-sources.md` | assess lists the sources, grill runs the outside check, propose designs guards, or retro tags an escaped bug |
 
 ## Start
 

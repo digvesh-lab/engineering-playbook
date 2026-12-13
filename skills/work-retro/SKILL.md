@@ -63,6 +63,7 @@ checks, tools), the user runs `work-env-retro`.
 | Tool use | Was work repeated, or was a long output read when a summary was sufficient? |
 | Requirements | Did the user correct the same misunderstanding more than 1 time? |
 | Questions | Did a step ask when the answer was in the records, or not ask when it had to? |
+| Outside knowledge | Did a bug escape through an outside source? Use the `escaped:` lines and `sources.md`. Group by kind. |
 
 Group the observations that have the same cause.
 
@@ -77,6 +78,8 @@ Each candidate has 1 target. Use the first row that applies.
 | The agent could not find something | a pointer in the instruction file, or an area note in memory |
 | An instruction is wrong, unclear, or missing | the step skill or the contract |
 | A tier is wrong for a type of work | the tier table in `work-route` |
+| An escaped bug that a general question can catch | a new question in `reference/outside-sources.md` of `work-flow` |
+| An escaped bug that only a fact of this project can catch | an entry in `sources.md` of project memory |
 
 ## Output
 

@@ -15,9 +15,9 @@ form of that skill. If the two differ, `git-standards` is correct.
 - **Commit.** One logical change. The body says why, and the cause for a
   bug. It does not repeat the diff. Add no trailer that the repository or
   the user did not ask for.
-- **Pull request.** Sections: Summary, Test plan, Tradeoffs. If the run has
-  an issue: `Fixes #<n>` when the PR base is the default branch, else
-  `Refs #<n>`.
+- **Pull request.** Sections: Summary, Test plan, Tradeoffs, and
+  Assumptions if the run has one. If the run has an issue: `Fixes #<n>`
+  when the PR base is the default branch, else `Refs #<n>`.
 - **Issue.** The form in `tickets.md`.
 
 ## What goes into each section of a pull request
@@ -30,6 +30,7 @@ always comes from the state file:
 | Summary | the task and its reference, the findings (the cause, for a bug), the approved solution |
 | Test plan | the test results table, with where each item was verified; each `unverified` item |
 | Tradeoffs | how to undo the change, the scores before and after, the open items, each disagreement |
+| Assumptions | each assumption about an outside source, its guard, and the questions for the domain owner; omit the section if there is none |
 
 If the form has no section for a row, add the row's content under the
 nearest section. Do not drop it.
