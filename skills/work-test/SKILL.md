@@ -1,6 +1,6 @@
 ---
 name: work-test
-description: Step 7 of work-flow. Tests the change after it is built: the proof for the task type, edge cases, regression in callers, all the checks against the baseline, and a real run on the environment where the problem was seen. Use through work-flow after the build phase, or directly to test the changes on the current branch.
+description: Step 7 of work-flow. Proves the change: edge cases, regression, the checks against the baseline, and a real run. Use through work-flow after build, or directly to test the current branch.
 ---
 
 # Step 7: test the change

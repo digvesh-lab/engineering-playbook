@@ -1,6 +1,6 @@
 ---
 name: work-route
-description: Orchestration rules for work-flow. Finds the models that the session can use, recommends the model for the main thread, selects the model tier (fast, standard, strong) and the subagent for each part of a step, and keeps token use low. Read by work-flow at the start of each run, or directly when the user asks which model to use for coding work.
+description: Orchestration rules for work-flow. Selects the model tier and the subagent for each part of a step. Read by work-flow at the start of each run, or directly when the user asks which model to use for coding work.
 ---
 
 # Orchestration and model choice
@@ -17,6 +17,19 @@ Cost never makes a quality rule weaker. Do not skip a check, a test, a
 review, or a hard stop to save tokens. A cheap model that fails costs more
 than a strong model that succeeds. Select the cheapest tier that will
 probably succeed.
+
+## Reference files
+
+Read a file when you get to the work that it covers. They are in the
+`work-route` skill folder.
+
+| File | Read it when |
+| ---- | ------------ |
+| `reference/hosts.md` | you find the models, or name the host's model command |
+| `reference/risk.md` | `work-assess` records the risk |
+| `reference/tiers.md` | you split the build into slices, a signal says change the tier, or the run has a `cost=` or `<step>.model=` setting other than the default |
+| `reference/no-subagents.md` | the 4 `flow-` subagents do not exist |
+| `reference/concurrency.md` | you start a proxy task |
 
 ## Tiers
 
@@ -130,7 +143,7 @@ size, use `medium`.
 | research | label the findings, write the answer | standard | standard | standard |
 | prototype | write the flowchart, the variants, or the demo | standard | standard | standard |
 | propose | design the options | standard | strong | strong |
-| build | a `mechanical` slice (see Build slices) | standard | standard | standard |
+| build | a `mechanical` slice (see `reference/tiers.md`) | standard | standard | standard |
 | build | a `judgment` slice | standard | strong | strong |
 | test | list edge cases, write tests | standard | standard | standard |
 | test | run all the checks, summarise failures (each step that runs them) | fast | fast | fast |
@@ -140,22 +153,6 @@ size, use `medium`.
 | review | review and score | standard | strong | strong |
 | ship | report, push, PR body | fast | fast | fast |
 | remember | write draft memory entries | fast | fast | fast |
-
-## Build slices
-
-High risk raises the tier of the decisions (verdict, design, review). It
-does not put all of the build on `strong`. Before the build, split the
-approved file list into slices and label each in the state file:
-
-- `mechanical`: the approved design leaves no decision. Wiring, modules,
-  DTOs, schemas, controllers and delegates, docs, and tests for behaviour
-  that the test plan names.
-- `judgment`: a new rule or algorithm, logic that writes or deletes data,
-  concurrency or retries, a prompt change, or a slice where the design
-  left a question open. If you are not sure, label it `judgment`.
-
-A `mechanical` slice that returns `needs-decision`, fails its tests 2
-times, or gets a blocking finding goes up 1 tier (see Change of tier).
 
 ## Checks go to the scout
 
@@ -171,57 +168,6 @@ Two floors apply to each row:
 - The reviewer is never on a lower tier than the tier that built the code.
 - A `fast` result is never the only evidence for a verdict, a deleted
   function, or "no references found". A `standard` or `strong` agent confirms it.
-
-## Risk
-
-A task is high risk if it touches one of these:
-
-- authentication, authorisation, sessions, secrets, cryptography
-- money: payments, billing, pricing, tax
-- data: schema changes (also a new field in a running system), migrations,
-  deletes, bulk updates
-- concurrency, locks, queues, retries, caches
-- a public API, a shared library, or code with many callers, when the
-  change alters what a caller sends, gets, or sees
-- an area that memory marks as fragile or as the location of a repeated bug
-
-This is not high risk by itself. It is high risk if it also touches an
-item above:
-
-- a read, a search, or a report that changes no stored data
-
-`work-assess` records `risk: low | high` and the reason. The reason names
-the item of the list that applies, with a `file:line`. "Touches data" is
-not a reason. If you are not sure, record `high`.
-
-## Change of tier
-
-Start on the tier in the table. Change the tier only on a signal.
-
-Go up 1 tier when:
-
-- an attempt failed and you have no new hypothesis
-- 2 attempts on the same tier failed
-- a review found a blocking finding in code from that tier
-- an agent says that it is not sure, or returns `needs-decision` on a technical point
-- a scout result conflicts with other evidence
-
-Go down 1 tier only for mechanical work in a later round. Never move the
-reviewer down. Record each change and its signal in the state file. Do not
-go up because a task feels important. Do not stay on a tier that fails.
-
-## Cost settings
-
-| Setting | Effect |
-| ------- | ------ |
-| `cost=balanced` (default) | the table |
-| `cost=cheap` | each `strong` cell in the small and medium columns becomes `standard`; the floors and the high-risk column do not change |
-| `cost=best` | the assess verdict, propose, build, and review use `strong` for each size; scouts stay on `fast` |
-
-- One step: `build.model=strong`, `review.model=standard`. This has priority over the table.
-- If a user setting puts a high-risk part below the table's tier, follow
-  Honesty: say the risk, ask one time, then do what the user decides.
-- With `cost=best`, or when `strong` failed on a high-risk part, use `top` if the map has it.
 
 ## Token rules
 
@@ -263,33 +209,6 @@ Rules for each subagent:
 - It does not ask the user. It does not pass a step. Only the orchestrator does.
 - It follows Honesty. "I did not find it" is a valid return.
 - It does not start other subagents.
-
-## No subagents
-
-Some hosts do not run subagents, or do not let a subagent use its own
-model. The `flow-` subagent definitions can also be missing: an installer
-that installs only skills does not install them.
-
-1. Say one time, at the start of the run:
-
-   > This session has no `flow-` subagents. The run continues in one
-   > thread. Two things are weaker: no model routing, and no independent
-   > review. Recommendation: for `small`, `low` risk work, continue. For
-   > `medium` or `large` work, or `high` risk work, install the subagents
-   > (`install.sh --agent <host>` in the playbook repository) or use a host
-   > that has subagents. If you continue here, the review step asks for a
-   > new thread.
-
-2. Record `routing: not active (<reason>)` in the state file.
-3. Do the steps in the main thread.
-4. Before each step, name the tier from the table: "Next step: propose.
-   Recommended model: `<model>`. Switch the model and reply `continue`, or
-   reply `continue`." If the current model is correct, say nothing.
-5. The review follows "Who reviews" in `work-review`: in the same thread
-   only for `small`, `low` risk work; in a new thread for other work.
-6. `ship` on auto opens a draft PR when the review was not independent (see
-   `work-ship`).
-7. Obey each token rule that does not need a subagent.
 
 ## Concurrency and proxy tasks
 

@@ -3,9 +3,10 @@ import json
 import fnmatch
 import os
 import re
-import subprocess
 import time
-from datetime import datetime, timezone
+
+# subprocess and datetime load on first use: most hook calls exit before they need git or a
+# timestamp, and the hook runs on each tool call.
 
 ORDER = ['recall', 'assess', 'explain', 'grill', 'propose', 'build', 'test',
          'clean', 'prune', 'review', 'ship', 'remember']
@@ -479,6 +480,7 @@ def write_marker(env, sid, repos, create=True, now=None):
     if data is None:
         if not create:
             return None
+        from datetime import datetime, timezone
         data = {'started': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'repos': []}
     known = [r for r in data.get('repos') or [] if isinstance(r, str)]
     for r in repos:
@@ -517,6 +519,7 @@ def read_text(path):
 
 
 def run_git(args, cwd):
+    import subprocess
     try:
         p = subprocess.run(['git', '-C', cwd, *args], capture_output=True, text=True, timeout=2,
                            env={**os.environ, 'GIT_OPTIONAL_LOCKS': '0'})

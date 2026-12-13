@@ -1,6 +1,6 @@
 ---
 name: work-explain
-description: Step 3 of work-flow. Asks whether the user knows the part of the system that the task touches, explains it with a flowchart, a worked example, or the theory, and gives the current code a score. Use through work-flow, or directly to get an explanation and a score for a feature.
+description: Step 3 of work-flow. Explains the code area of the task and gives it a score. Use through work-flow, or directly to explain a feature.
 ---
 
 # Step 3: explain the system and give a score

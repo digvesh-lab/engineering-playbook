@@ -1,6 +1,6 @@
 ---
 name: work-prototype
-description: Prototype helper for work-flow. Shows the solution options before the user selects one: a Mermaid flowchart of the user flow, HTML UI variants to compare, or a clickable demo of a state model. Use through work-propose when the options differ in what the user sees. Use directly with /work-prototype <question>.
+description: Prototype helper for work-flow. Shows the options as a flowchart, UI variants, or a clickable demo. Use through work-propose when the options differ in what the user sees, or directly with /work-prototype <question>.
 ---
 
 # Prototype the options

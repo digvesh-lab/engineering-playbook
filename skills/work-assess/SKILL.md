@@ -1,6 +1,6 @@
 ---
 name: work-assess
-description: Step 2 of work-flow. Reads a coding task, selects its type, checks that the work is real and necessary, and records a verdict with evidence. Use through work-flow, or directly to investigate a task with no change to the code.
+description: Step 2 of work-flow. Selects the task type and gives a verdict with evidence. Use through work-flow, or directly to investigate a task with no code change.
 ---
 
 # Step 2: assess the task
@@ -30,7 +30,7 @@ Read the state file first.
    - **tests**, **docs**: show the gap.
    - **question**: answer it. Measure what can be measured. Say the sample
      that each conclusion rests on, and what is not verified.
-7. Record `risk: low | high` and the reason (the Risk list in `work-route`).
+7. Record `risk: low | high` and the reason (`reference/risk.md` in `work-route`).
    If you are not sure, record `high`.
 8. Give one verdict:
    - `go`: the work is necessary and clear.
