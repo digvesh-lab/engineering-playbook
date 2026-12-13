@@ -78,7 +78,7 @@ share a kind and an answer, ask the question 1 time.
 
 - `*` What occurs on a timeout, a rate limit, a partial failure, or an error that looks like a success?
 - `*` Is a call safe to repeat? What does a retry do to the other side?
-- `*` Which version is in use? What can change with no notice, and how is a deprecation announced?
+- `*` Which version do we call, and when does it end? What can change with no notice?
 - How does the system page, sort, and filter? Is the data eventually consistent?
 - How does the sandbox differ from production?
 - What does each call cost, and what is the quota?
@@ -97,13 +97,13 @@ share a kind and an answer, ask the question 1 time.
 
 - `*` Which time zone does each timestamp use? Which time zone does the user mean?
 - `*` Which calendar applies: the fiscal year, the start of the week, business days, holidays?
-- `*` What changes by date? Which date decides: the event, the filing, or the processing date?
+- `*` Which date decides: the event, the filing, or the processing date? What occurs to a record that arrives after its period is closed?
 - What occurs at a daylight-saving change, at the end of a month, and on 29 February?
-- Can a record arrive after its period is closed? Can a record be backdated?
+- Which rules or prices change on a date? Can a record be backdated?
 
 **Identity** (names, companies, codes, currencies, languages)
 
-- `*` How can 1 real thing show as 2 records, or 2 real things as 1 record?
+- `*` How can 1 real thing show as 2 records (2 channels, a re-send, a new id), or 2 real things as 1 record?
 - `*` Which spellings and forms occur: initials, titles, case, accents, transliteration, abbreviations, old names?
 - `*` Which identifier is stable? Who issues it? Can it change or be used again?
 - Which units and currencies occur? Who converts them, and at which rate and date?
