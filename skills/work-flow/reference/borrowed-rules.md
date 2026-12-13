@@ -58,5 +58,11 @@ Rules:
     that does not depend on an answer that you do not have. After round 3,
     show the requirements, the open questions, and your recommended
     answers. Ask the user to accept them or to continue.
+- `tdd.md` says to call the skill `codebase-design` for the terms of a
+  module and its seams. The playbook has no copy of it. Use the seams in
+  the test plan of the approved solution. If a new seam is necessary, ask
+  the user (see "Borrowed method" in `work-build`). Say in 1 line that the
+  skill is missing. To get a copy, the user can run
+  `/work-borrow-update add codebase-design`.
 - Do not edit a borrowed file. Only `/work-borrow-update` changes it. Only
   the user starts that skill.
