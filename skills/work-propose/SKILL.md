@@ -1,6 +1,6 @@
 ---
 name: work-propose
-description: Step 5 of work-flow. Proposes 1 to 3 solutions and gets one approved. Use through work-flow after the task is assessed, or when a solution must be reworked.
+description: Step 5 of work-flow. Proposes 1 to 3 solutions and gets one approved. Use through work-flow after assess, or to rework a solution.
 ---
 
 # Step 5: propose solutions

@@ -1,6 +1,6 @@
 ---
 name: work-prototype
-description: Prototype helper for work-flow. Shows the options before the user selects one: a flowchart, HTML UI variants, or a clickable state demo. Use through work-propose when the options differ in what the user sees, or directly with /work-prototype <question>.
+description: Prototype helper for work-flow. Shows the options as a flowchart, UI variants, or a clickable demo. Use through work-propose when the options differ in what the user sees, or directly with /work-prototype <question>.
 ---
 
 # Prototype the options

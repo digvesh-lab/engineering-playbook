@@ -1,6 +1,6 @@
 ---
 name: work-build
-description: Step 6 of work-flow. Creates the work branch, records the check baseline, and writes the approved solution. Use through work-flow after a solution is approved or a review sends work back.
+description: Step 6 of work-flow. Creates the branch and the check baseline, and writes the approved solution. Use through work-flow after approval, or after a review blocks.
 ---
 
 # Step 6 (phase 1): write the code

@@ -1,6 +1,6 @@
 ---
 name: work-assess
-description: Step 2 of work-flow. Selects the task type, checks that the work is real and necessary, and records a verdict with evidence. Use through work-flow, or directly to investigate a task with no change to the code.
+description: Step 2 of work-flow. Selects the task type and gives a verdict with evidence. Use through work-flow, or directly to investigate a task with no code change.
 ---
 
 # Step 2: assess the task

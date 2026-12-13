@@ -1,6 +1,6 @@
 ---
 name: work-retro
-description: Retrospective for work-flow. Reads the records of earlier runs, finds mistakes of the workflow or the agent that repeat, and proposes one fix for each, with its evidence and its target. Changes nothing itself. Use only when the user asks for a retro or runs /work-retro.
+description: Retrospective for work-flow. Finds mistakes of the workflow that repeat across runs, and proposes one fix for each. Changes nothing. Use only when the user asks for a retro or runs /work-retro.
 ---
 
 # Retro: find what the workflow gets wrong

@@ -1,6 +1,6 @@
 ---
 name: work-flow
-description: Contract and start point for coding work done as a chain of 12 steps from assessment to a pull request. Use for a bug fix, feature, refactor, performance work, upgrade, tests, or docs change, or to resume, check, or give feedback on a run.
+description: Contract and start point for coding work: a chain of 12 steps from the task to a pull request. Use for a bug fix, feature, refactor, performance work, upgrade, tests, or docs change, or to resume a run.
 ---
 
 # Work flow: the contract

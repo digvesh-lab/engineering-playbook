@@ -1,6 +1,6 @@
 ---
 name: work-grill
-description: Step 4 of work-flow. Interviews the user until the requirements are clear and writes a short spec. Use through work-flow, or directly to question a plan before code is written.
+description: Step 4 of work-flow. Interviews the user until the requirements are clear, then writes a spec. Use through work-flow, or directly to question a plan before the code exists.
 ---
 
 # Step 4: question the requirements

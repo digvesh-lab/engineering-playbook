@@ -1,6 +1,6 @@
 ---
 name: work-route
-description: Orchestration rules for work-flow. Maps the model tiers, recommends the main-thread model, and selects the tier and subagent for each part of a step. Read by work-flow at the start of each run, or directly when the user asks which model to use for coding work.
+description: Orchestration rules for work-flow. Selects the model tier and the subagent for each part of a step. Read by work-flow at the start of each run, or directly when the user asks which model to use for coding work.
 ---
 
 # Orchestration and model choice

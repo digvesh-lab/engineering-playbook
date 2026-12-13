@@ -1,6 +1,6 @@
 ---
 name: work-standup
-description: Standup report for work-flow. Builds a plain-language update for a client or manager (or a technical one for the team) from local git, the work-flow records, and GitHub when gh is available. Changes nothing. Use when the user asks for a standup or runs /work-standup.
+description: Standup report for work-flow. Writes a yesterday, today, and blockers update from git, the run records, and GitHub. Changes nothing. Use when the user asks for a standup or runs /work-standup.
 ---
 
 # Standup: what changed, what is next, what blocks

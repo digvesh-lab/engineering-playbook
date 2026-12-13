@@ -1,6 +1,6 @@
 ---
 name: work-ship
-description: Step 11 of work-flow. Reports what changed, pushes the branch, and opens a pull request if permitted; handles feedback on a shipped change. Use through work-flow after the review passes.
+description: Step 11 of work-flow. Reports the change, pushes the branch, and opens a pull request. Also handles feedback on it. Use through work-flow after the review passes.
 ---
 
 # Step 11: report and ship
