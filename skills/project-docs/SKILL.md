@@ -1,6 +1,6 @@
 ---
 name: project-docs
-description: A minimal docs folder for a software repository, for agents and people - what the system is, its architecture on one page, decisions, runbooks, and a glossary. Use when a repository has no docs or too many, when the user asks to create, shorten, or audit project docs, and after a change to a decision, a run step, or a domain term.
+description: A minimal docs folder for a repository: overview, architecture, decisions, runbooks, and glossary. Use when a repository has no docs or too many, or when the user asks to create or audit docs. Use also after a change to a decision, a run step, or a term.
 ---
 
 # Project docs

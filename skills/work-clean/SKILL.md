@@ -1,6 +1,6 @@
 ---
 name: work-clean
-description: Step 8 of work-flow, phase 2 of the work. Makes the new code clean and simple with no change to its behaviour. Use through work-flow after the test step, or directly to simplify the changes on the current branch.
+description: Step 8 of work-flow. Simplifies the new code with no change to its behaviour. Use through work-flow after test, or directly on the current branch.
 ---
 
 # Step 8 (phase 2): make it clean and simple

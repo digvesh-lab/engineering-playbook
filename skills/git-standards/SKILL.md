@@ -1,6 +1,6 @@
 ---
 name: git-standards
-description: Default conventions for git branches, commit messages, pull requests, and issues, with one grammar for all four. Use before you create a branch, write a commit, open a pull request, or file an issue, and when the user asks to standardize one of these in a repository.
+description: Default conventions for branches, commits, pull requests, and issues. Use before you create a branch, write a commit, open a pull request, or file an issue, or to standardize them in a repository.
 ---
 
 # Git standards

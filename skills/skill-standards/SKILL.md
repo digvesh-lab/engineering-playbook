@@ -1,6 +1,6 @@
 ---
 name: skill-standards
-description: The rules for writing a skill in this playbook - the kind of skill, the frontmatter, the description, the body, the language, the borrowed methods, and the wiring into work-flow - with a check script. Use when you create, change, split, or review a skill of this playbook.
+description: The rules and a check script for a skill of this playbook. Use when you add, change, split, or review a skill of this playbook.
 ---
 
 # Write a skill for this playbook

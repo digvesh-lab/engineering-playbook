@@ -1,6 +1,6 @@
 ---
 name: work-prune
-description: Step 9 of work-flow, phase 3 of the work. Removes redundant and dead code, debug output, and unnecessary comments that the change left. Use through work-flow after the clean phase, or directly to tidy the changes on the current branch.
+description: Step 9 of work-flow. Removes dead code and debug output. Use through work-flow after clean, or directly on the current branch.
 ---
 
 # Step 9 (phase 3): remove what is not necessary
