@@ -45,7 +45,7 @@ Rules:
 | ----- | ----- | ---------------------- |
 | 0 | `none` | records "no outside source"; asks nothing more |
 | 1 to 3 | `light` | asks the core questions (marked `*`) of each kind that applies |
-| 4 or more | `full` | asks each question of each kind that applies; measures outside data on real samples |
+| 4 or more | `full` | asks the core questions; measures outside data on real samples; asks a question without a mark only if the task, a sample, or an escaped bug points to its case |
 
 No switch sets the depth. The user can ask for a different depth. Record the user's choice and the score.
 
@@ -55,10 +55,17 @@ Ask only the questions of the kinds that the source has. If 2 sources
 share a kind and an answer, ask the question 1 time.
 
 Skip a question without a mark (`*`) that cannot change the design, and
-record nothing for it. Do not skip a core question (`*`). For each core
-question, record 1 line: a fact with its source, an assumption with a
-guard, or `n/a: <reason>`. No sample and no document is not a reason for
-`n/a`. Then write an assumption.
+record nothing for it. Do not skip a core question (`*`). Each core
+question ends in a fact, an assumption with a guard, or `n/a: <reason>`.
+No sample and no document is not a reason for `n/a`. Then write an
+assumption.
+
+Record the core answers in 1 line for each kind. Point to a fact or an
+assumption by its id, and do not repeat its text:
+
+```
+core: <kind>: 1 F2 | 2 A1 | 3 n/a: <reason>
+```
 
 **Outside data** (feeds, filings, uploads, scraped pages, partner files)
 
@@ -156,14 +163,22 @@ user before `work-propose`. The user can answer, ask the domain owner, or accept
 Record only what changes the design. Do not record each question and its answer.
 
 - the source list from `work-assess`
+- the `core:` lines
 - each fact that a sample, a document, or the user gave, in 1 line with its count or source
 - each assumption `A<n>` with its guard
 - the questions for the domain owner
 
+Keep it short:
+
+- Write each fact and each assumption in 1 line of 30 words or fewer.
+- If 2 assumptions share 1 guard, write 1 assumption.
+- Write these items 1 time, in the state file. Do not copy them to a notes file.
+
 ## Questions for the domain owner
 
 Write the questions that only the domain owner can answer as a numbered
-list, in plain words, with no code names. Give each your recommended answer
+list, in plain words, with no code names. Ask only about a high-risk
+assumption, with 5 questions or fewer. Give each your recommended answer
 and the assumption that the build uses until the answer arrives. The user
 can forward the list. The build does not wait for the answers, except for
 the case in "Guards" above.
