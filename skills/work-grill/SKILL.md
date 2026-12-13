@@ -1,6 +1,6 @@
 ---
 name: work-grill
-description: Step 4 of work-flow. Interviews the user about the task until the requirements are clear, writes a short spec, and updates the project glossary. Uses the borrowed grilling, domain-modeling, and to-spec methods from mattpocock/skills when they are present. Use through work-flow, or directly to question a plan before code is written.
+description: Step 4 of work-flow. Interviews the user until the requirements are clear and writes a short spec. Use through work-flow, or directly to question a plan before code is written.
 ---
 
 # Step 4: question the requirements

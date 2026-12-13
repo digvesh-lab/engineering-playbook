@@ -1,6 +1,6 @@
 ---
 name: work-review
-description: Step 10 of work-flow. Reviews the completed change independently, gives it a score against the baseline, and sends blocking problems back to the build step for a new round. Use through work-flow after the 3 work phases, or directly to review the changes on the current branch.
+description: Step 10 of work-flow. Reviews the change independently, scores it against the baseline, and sends blocking findings back to build. Use through work-flow after prune, or directly to review the current branch.
 ---
 
 # Step 10: review

@@ -1,6 +1,6 @@
 ---
 name: work-memory
-description: Steps 1 and 12 of work-flow. Project memory for earlier work. Recalls past runs, area notes, decisions, lessons, and user preferences before a task, and records new notes after it. Keeps memory small with caps, consolidation, and an archive. Use through work-flow, or directly to ask what is remembered, to correct or forget a note, or to consolidate memory.
+description: Steps 1 and 12 of work-flow. Recalls notes from earlier runs before a task and records new notes after it. Use through work-flow, or directly to ask what is remembered, to correct or forget a note, or to consolidate memory.
 ---
 
 # Project memory
