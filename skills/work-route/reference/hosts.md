@@ -49,4 +49,4 @@ for those keys. Never print a whole file.
 
 ## Hosts with no subagents
 
-Follow "No subagents" in `work-route`. Give the user its recommendation.
+Follow `reference/no-subagents.md` in `work-route`. Give the user its recommendation.

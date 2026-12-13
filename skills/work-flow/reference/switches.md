@@ -41,7 +41,7 @@ A limit makes an auto switch narrower. Outside the limit, the step is manual.
   the searches for each call (default 8).
 - `prototype:skip`: no flowchart, variants, or demo.
 - `tries=N`, `rounds=N`: the loop budgets. Defaults: 3 and 2.
-- `cost=cheap | balanced | best`, and `<step>.model=<tier>`: see `work-route`.
+- `cost=cheap | balanced | best`, and `<step>.model=<tier>`: see `reference/tiers.md` in `work-route`.
 - `parallel=auto | N`: how many read-lane subagents run at the same time.
   The default `auto` lets the orchestrator decide from the jobs and the
   host. `N` is an upper limit. `parallel=1` runs the steps with no proxy tasks. See
