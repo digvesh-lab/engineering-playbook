@@ -44,15 +44,16 @@ Rules:
 | Score | Depth | What `work-grill` does |
 | ----- | ----- | ---------------------- |
 | 0 | `none` | records "no outside source"; asks nothing more |
-| 1 to 2 | `light` | asks the core questions (marked `*`) of each kind that applies |
-| 3 or more | `full` | asks each question of each kind that applies; measures outside data on real samples |
+| 1 to 3 | `light` | asks the core questions (marked `*`) of each kind that applies |
+| 4 or more | `full` | asks each question of each kind that applies; measures outside data on real samples |
 
 No switch sets the depth. The user can ask for a different depth. Record the user's choice and the score.
 
 ## The questions
 
 Ask only the questions of the kinds that the source has. Skip a question
-that cannot change the design. Record the reason in 1 line.
+that cannot change the design, and record nothing for it. If 2 sources
+share a kind and an answer, ask the question 1 time.
 
 **Outside data** (feeds, filings, uploads, scraped pages, partner files)
 
@@ -142,6 +143,15 @@ assumption visible. Use the guard of the kind:
 
 If no guard can make a wrong guess visible, and the risk is high, ask the
 user before `work-propose`. The user can answer, ask the domain owner, or accept the risk.
+
+## What to record
+
+Record only what changes the design. Do not record each question and its answer.
+
+- the source list from `work-assess`
+- each fact that a sample, a document, or the user gave, in 1 line with its count or source
+- each assumption `A<n>` with its guard
+- the questions for the domain owner
 
 ## Questions for the domain owner
 

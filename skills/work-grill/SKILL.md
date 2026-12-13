@@ -77,9 +77,8 @@ Write to the state file under "Requirements":
 - open questions that the user decided to leave
 - glossary terms that you added or changed
 
-Write to the state file under "Outside sources": each answer with its
-source, each assumption (`A<n>`) with its guard, and the questions for the
-domain owner. Show the questions for the domain owner with the requirements.
+Write to the state file under "Outside sources" what "What to record" in
+`reference/outside-sources.md` lists. Do not write a transcript of the questions. Show the questions for the domain owner with the requirements.
 
 For a bug with a reproduced cause, the acceptance criteria are: the
 reproduction passes, and what must stay the same.
