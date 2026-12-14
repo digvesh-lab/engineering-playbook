@@ -20,7 +20,7 @@ memory give no map.
 | Host | fast | standard | strong |
 | ---- | ---- | -------- | ------ |
 | Claude Code | `haiku` | `sonnet` | `opus` |
-| Antigravity (`agy`) | `flash_lite` | `flash` | `pro` |
+| Antigravity (`agy`) | `flash_lite` | `flash` | `inherit` when the main thread runs on the strong or top tier; if not, `pro` |
 | a different host | the model of the session | the model of the session | the model of the session |
 
 On Claude Code, each alias is the current model of that family, so the map
@@ -43,8 +43,10 @@ for those keys. Never print a whole file.
   subagent call fails because its model is not available, follow step 6 of
   "Find the models" in `work-route`.
 - Antigravity (`agy`): `agy models` lists available models; `invoke_subagent`
-  also accepts tier aliases (`flash_lite`, `flash`, `pro`, `inherit`), and
-  `~/.gemini/config/agents/<name>.md` can set `model:`.
+  accepts only the aliases `flash_lite`, `flash`, `pro`, and `inherit`. `pro`
+  is one fixed model. If the main thread runs on a stronger model than `pro`,
+  pass `inherit` for the strong tier. `~/.gemini/config/agents/<name>.md` can
+  also set `model:`.
 - A different host: ask the user one time. Save the answer in `project.md`.
 
 ## Hosts with no subagents
