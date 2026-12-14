@@ -177,12 +177,13 @@ Two floors apply to each row:
 4. **Summarise tool output.** The scout returns failures only: test name, message, first relevant stack line.
 5. **Read narrowly.** Search first. Then read only the ranges that match.
 6. **Use memory first.** A valid area note, a known command, or a past decision replaces a new investigation.
-7. **Do small work inline.** If a part needs fewer than about 3 file reads and no long output, do it in the main thread.
-8. **Read in parallel. Write in series.** Scouts can run in parallel. Only 1 agent edits the branch at a time.
-9. **One job in one brief.**
-10. **Cheap check first.** Run the tests for the changed files first. Run all the checks only at the 4 points in `reference/checks.md` of `work-flow`.
-11. **New thread between steps.** On a long run, tell the user that `/work-flow resume` in a new thread keeps the context small.
-12. **Effort follows tier.** Scouts: low. Workers: medium. Architect and reviewer: high.
+7. **Do only tiny work inline.** Tiny work is at most 2 small file reads (fewer than 200 lines in total). It has no database query, script, or long output. Do tiny work in the main thread. For other work, send a brief to a subagent and end the turn. The user can then talk to the main thread while the subagent runs.
+8. **Never block the main thread.** Run each command that is not instant in the background or in a subagent. Instant commands are, for example, `git status` and `git rev-parse`. Do not chain database queries or reproduction scripts in the main thread.
+9. **Read in parallel. Write in series.** Scouts can run in parallel. Only 1 agent edits the branch at a time.
+10. **One job in one brief.**
+11. **Cheap check first.** Run the tests for the changed files first. Run all the checks only at the 4 points in `reference/checks.md` of `work-flow`.
+12. **New thread between steps.** On a long run, tell the user that `/work-flow resume` in a new thread keeps the context small.
+13. **Effort follows tier.** Scouts: low. Workers: medium. Architect and reviewer: high.
 
 ## The brief
 
