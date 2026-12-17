@@ -1,6 +1,6 @@
 ---
 name: work-route
-description: Orchestration rules for work-flow. Selects the model tier and the subagent for each part of a step. Read by work-flow at the start of each run, or directly when the user asks which model to use for coding work.
+description: Orchestration rules for work-flow. Selects the tier (a model and an effort level) and the subagent for each part of a step. Read by work-flow at the start of each run, or directly when the user asks which model to use for coding work.
 ---
 
 # Orchestration and model choice
@@ -11,12 +11,13 @@ says who does it, on which model, and with how much context.
 ## Goals, in this order
 
 1. **Good work.** The user must not need to come back with a complaint.
-2. **Cheap work.** Use the smallest model and the least context that reaches goal 1.
+2. **Cheap work.** Use the lowest effort and the least context that reaches goal 1.
 
 Cost never makes a quality rule weaker. Do not skip a check, a test, a
-review, or a hard stop to save tokens. A cheap model that fails costs more
-than a strong model that succeeds. Select the cheapest tier that will
-probably succeed.
+review, or a hard stop to save tokens. A smaller model that fails costs more
+than a strong model that succeeds: the retry, the review, and the fix are
+paid on top. Lower the effort before you lower the model. Select the lowest
+tier that will probably succeed.
 
 ## Reference files
 
@@ -27,20 +28,26 @@ Read a file when you get to the work that it covers. They are in the
 | ---- | ------------ |
 | `reference/hosts.md` | you find the models, or name the host's model command |
 | `reference/risk.md` | `work-assess` records the risk |
-| `reference/tiers.md` | you split the build into slices, a signal says change the tier, or the run has a `cost=` or `<step>.model=` setting other than the default |
+| `reference/tiers.md` | you split the build into slices, a signal says change the tier, the run has a `cost=` or `<step>.model=` setting other than the default, or a user asks why the tiers use one model |
 | `reference/no-subagents.md` | the 4 `flow-` subagents do not exist |
 | `reference/concurrency.md` | you start a proxy task |
 
 ## Tiers
 
-The rules use tier names. No rule names a model.
+The rules use tier names. No rule names a model. A tier is a model and an
+effort level. By default, each tier uses the model of the session, and only
+the effort changes:
 
-| Tier | Meaning |
-| ---- | ------- |
-| `fast` | the smallest, cheapest model |
-| `standard` | the general coding model |
-| `strong` | the strongest model in normal use |
-| `top` | a model above `strong`, if the account has one |
+| Tier | Model (default) | Effort |
+| ---- | --------------- | ------ |
+| `fast` | the model of the session | `low` |
+| `standard` | the model of the session | `medium` |
+| `strong` | the model of the session | `high` |
+| `top` | a model above the session model, if the `models:` map names one; if not, the model of the session | `xhigh` |
+
+A smaller model for a tier is opt-in, through the `models:` map. Use it only
+for read-only work (search, read, summarise). Never use it to write code or
+to decide a verdict, a design, or a review.
 
 ## Find the models (at the start of each run)
 
@@ -54,16 +61,20 @@ Do not use your own knowledge of model names. It can be out of date.
    - the `models:` map in the instruction file
    - the host's own model settings and environment variables (the table in
      `reference/hosts.md` (in the `work-route` skill folder) says where they are for each host)
-   - the model line of each `flow-` subagent definition
-   - the model map in `project.md`, with its date
+   - the model and effort lines of each `flow-` subagent definition
+   - the model map in `project.md`, with its date. A map saved before
+     2026-12-17 that gives `fast` or `standard` a smaller model is
+     stale: do not use it, and save the new map.
 3. If nothing gives a map, use the default map of the host from
    `reference/hosts.md`. If the host is not in the file, all tiers are the
-   model of this session, and routing by model is not active.
-4. A session cannot list the models of the account. If the map is not clear,
-   or the memory entry is older than 30 days, ask one time: "Which models
-   can this account use? Tell me the fast, the standard, and the strong
-   one." Save the answer with the date.
-5. Show the map in 1 line: `models: fast=<model> · standard=<model> · strong=<model> · top=none`.
+   model of this session. If the host has no effort setting either, routing
+   by tier is not active.
+4. The default map is clear: do not ask about it. Ask only when the
+   `models:` map names a model that you cannot confirm, or a host setting
+   overrides the subagent models (for example a subagent-model variable).
+   Then ask one time: "Which model must the `<tier>` tier use?" Save the
+   answer with the date.
+5. Show the map in 1 line: `models: fast=<model>/low · standard=<model>/medium · strong=<model>/high · top=<model>/xhigh`.
 6. If a subagent call fails because a model is not available: remove the
    model from the map and tell the user. Use the next tier up. If there is
    none, use the next tier down, say that the quality floor is lower, and
@@ -73,36 +84,39 @@ A `models:` map in the instruction file has priority over steps 2 to 5:
 
 ```
 models:
-  fast: <alias or model id>
-  standard: <alias or model id>
-  strong: <alias or model id>
-  top: <alias or model id; optional>
+  fast: <alias or model id>[/<effort>]
+  standard: <alias or model id>[/<effort>]
+  strong: <alias or model id>[/<effort>]
+  top: <alias or model id>[/<effort>]
 ```
+
+Each key is optional. A tier with no key uses the default of the host.
 
 ## The model for the main thread
 
 The main thread is the orchestrator. It reads the returns, decides whether
-an auto step passes, decides when to escalate, and applies Honesty. A
-stronger main model makes these decisions better and costs more on each turn.
+an auto step passes, decides when to escalate, and applies Honesty. With
+the default map, each subagent also runs on the main model. So the main
+model sets the quality of all the work, and effort sets the cost.
 
-You cannot change the main model. Only the user can, with the host's
-model command (see `reference/hosts.md`).
-Recommend one time at the start:
+You cannot change the main model or its effort. Only the user can, with the
+host's model and effort commands (see `reference/hosts.md`).
+Recommend the strongest model in normal use for each task. Recommend the
+main effort one time at the start:
 
-| Situation | Recommended main model |
-| --------- | ---------------------- |
-| `cost=cheap` | `standard` |
-| `cost=balanced`; small, low risk, most steps manual | `standard` |
-| `cost=balanced`; large or high risk | `strong` |
-| `cost=balanced`; most steps auto | `strong` (no person checks each step) |
-| `cost=best` | `strong`, or `top` if the map has it |
-| no subagents in this session | the highest tier that a step of this task needs |
+| Situation | Recommended main effort |
+| --------- | ----------------------- |
+| `cost=cheap` | `medium` |
+| `cost=balanced`; small, low risk, most steps manual | `medium` |
+| `cost=balanced`; large or high risk, or most steps auto | `high` (no person checks each step) |
+| `cost=best` | `high`, or `xhigh` |
+| no subagents in this session | the effort of the highest tier that a step of this task needs |
 
 Use this form. Recommend up and down:
 
-> You run on `<model>`. For this task I recommend `<model>`, because `<reason>`.
-> The cost is `<higher | lower>` token use on each turn. Switch the model
-> with `<the host's model command>`, or reply `continue`.
+> You run on `<model>` at `<effort>`. For this task I recommend `<model>`
+> at `<effort>`, because `<reason>`. Switch with `<the host's model or
+> effort command>`, or reply `continue`.
 
 - Give the reason from this task: size, risk, and the number of auto steps.
 - If the current model is correct, say nothing.
@@ -122,8 +136,10 @@ large files or long tool output.
 | `flow-architect` | strong | no | difficult causes, solution design, rework |
 | `flow-reviewer` | strong | no | the independent review and the score |
 
-The `model:` line in a subagent file is the default alias. Pass the model
-from the map with each call. You can pass a different tier for one call.
+The `effort:` line in a subagent file is its default. Pass the effort of
+the tier with each call (the host's per-call effort setting, see
+`reference/hosts.md`). Pass a model only when the map gives that tier a
+model other than the session model. You can pass a different tier for one call.
 
 ## Tier for each step
 
@@ -143,7 +159,7 @@ size, use `medium`.
 | research | label the findings, write the answer | standard | standard | standard |
 | prototype | write the flowchart, the variants, or the demo | standard | standard | standard |
 | propose | design the options | standard | strong | strong |
-| build | a `mechanical` slice (see `reference/tiers.md`) | standard | standard | standard |
+| build | a `mechanical` slice (see `reference/tiers.md`) | fast | fast | fast |
 | build | a `judgment` slice | standard | strong | strong |
 | test | list edge cases, write tests | standard | standard | standard |
 | test | run all the checks, summarise failures (each step that runs them) | fast | fast | fast |
@@ -183,7 +199,7 @@ Two floors apply to each row:
 10. **One job in one brief.**
 11. **Cheap check first.** Run the tests for the changed files first. Run all the checks only at the 4 points in `reference/checks.md` of `work-flow`.
 12. **New thread between steps.** On a long run, tell the user that `/work-flow resume` in a new thread keeps the context small.
-13. **Effort follows tier.** Scouts: low. Workers: medium. Architect and reviewer: high.
+13. **Effort follows tier.** Pass the effort of the tier in the table with each subagent call. Do not select effort by feel.
 
 ## The brief
 
@@ -224,8 +240,9 @@ limit with `parallel=N`; `parallel=1` turns concurrency off.
 
 ## Records
 
-- State file: for each step part, the subagent, the tier, the number of
-  calls, the start and end time (see "Times" in `reference/state-file.md`
+- State file: for each step part, the subagent, the tier and its effort,
+  the number of calls, the tokens (when the host reports them), the start
+  and end time (see "Times" in `reference/state-file.md`
   of `work-flow`), and each tier change with its signal. Work done inline gets a
   line too: `inline (<reason>)`. A step does not pass while its routing
   line is missing.

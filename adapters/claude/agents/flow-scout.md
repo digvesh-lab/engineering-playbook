@@ -3,7 +3,7 @@ name: flow-scout
 description: Read-only helper for work-flow. Searches and reads code, lists references, reads git history, runs the checks and summarises the output, and builds reports from the state file. Use for a part of a step that only gets or summarises information.
 tools: Read, Grep, Glob, Bash
 disallowedTools: Agent, Edit, Write
-model: haiku
+model: inherit
 effort: low
 ---
 

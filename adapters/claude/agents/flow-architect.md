@@ -3,7 +3,7 @@ name: flow-architect
 description: The designer for work-flow. Finds difficult root causes, designs solution options with their trade-offs, and reworks a solution after a failed approach. Use for the verdict on medium, large, or high-risk tasks, for the propose step, and when a lower tier cannot continue.
 tools: Read, Grep, Glob, Bash
 disallowedTools: Agent, Edit, Write
-model: opus
+model: inherit
 effort: high
 ---
 
