@@ -3,7 +3,7 @@ name: flow-worker
 description: The builder for work-flow. Writes code and tests, simplifies, removes dead code, and fixes failed checks on the work branch. Use for a part of a step that changes files.
 tools: Read, Grep, Glob, Bash, Edit, Write
 disallowedTools: Agent
-model: sonnet
+model: inherit
 effort: medium
 ---
 

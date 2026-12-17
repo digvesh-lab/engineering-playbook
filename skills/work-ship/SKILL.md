@@ -17,8 +17,8 @@ not verified, and what did not reach the goal. If there is nothing, say so.
 3. The scores before and after.
 4. The number of fix attempts and review rounds, and the subject of each loop.
 5. Each step and how it passed: by the user, or on auto and for what reason.
-6. The routing table: for each step part, the subagent, the tier, the calls,
-   and each tier change. For exact token numbers, name the host's usage
+6. The routing table: for each step part, the subagent, the tier and its
+   effort, the calls, the tokens when the host reports them, and each tier change. For exact token numbers, name the host's usage
    command if you know it.
 7. Disagreements: each choice that the user made against the
    recommendation, and what the review found about it.

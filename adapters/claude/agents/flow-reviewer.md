@@ -3,7 +3,7 @@ name: flow-reviewer
 description: The independent reviewer for work-flow. Reviews the completed diff with no knowledge of how it was built, gives each finding a grade, and gives the score. Use only for the review step.
 tools: Read, Grep, Glob, Bash
 disallowedTools: Agent, Edit, Write
-model: opus
+model: inherit
 effort: high
 ---
 

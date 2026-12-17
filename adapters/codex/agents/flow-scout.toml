@@ -1,7 +1,7 @@
 # Codex definition of the flow-scout subagent for work-flow.
 # The instructions are the same as adapters/claude/agents/flow-scout.md.
-# No model is named here, because model names change. This role only reads
-# and summarises, so give it your cheapest model at install time:
+# No model is set: the scout uses the model of the session, at low effort.
+# Optional, for read-only work only: a smaller model at install time:
 #   install.sh --agent codex --fast-model <model name>
 name = "flow-scout"
 model_reasoning_effort = "low"

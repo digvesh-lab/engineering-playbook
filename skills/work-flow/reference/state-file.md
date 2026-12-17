@@ -82,8 +82,8 @@ escaped: <kind> | n/a          # bugs only
 size: small | medium | large      # from work-propose; medium until then
 cost: balanced
 parallel: auto                    # or the user's upper limit N
-models: {fast: , standard: , strong: , top: }
-main-model: <model of this session> (recommended: <tier>; user chose: <...>)
+models: {fast: <model>/low, standard: <model>/medium, strong: <model>/high, top: <model>/xhigh}
+main-model: <model of this session>/<effort> (recommended: <model>/<effort>; user chose: <...>)
 routing: active | not active (<reason>)
 review-independent: yes (subagent | new thread) | no
 git-standards: repository convention | git-standards skill | defaults
@@ -105,7 +105,7 @@ steps:               # pending | passed (user) | passed (auto: <reason>) | passe
 ## Prototype (each call: question, shape, files, variants, chosen, settled)
 ## Check baseline
 ## Phase log (each attempt, also the failed attempts; each step: start and end time)
-## Routing log (step part, subagent, tier, calls, start and end time, each tier change and its signal; each proxy task: proxy or speculative, commit, used or discarded)
+## Routing log (step part, subagent, tier and effort, calls, tokens when the host reports them, start and end time, each tier change and its signal; each proxy task: proxy or speculative, commit, used or discarded)
 ## Test results
 ## Review findings and rounds
 ## Disagreements (the user's choice against the recommendation, and the evidence)

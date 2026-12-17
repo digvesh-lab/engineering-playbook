@@ -47,7 +47,7 @@ Install all the `work-*` skills together. `git-standards` and `project-docs`
 work alone. Each step skill reads the
 contract and the reference files in `work-flow`.
 
-**Without subagents** the flow runs in one thread. It has no model routing
+**Without subagents** the flow runs in one thread. It has no routing by tier
 and no independent review. That is acceptable for small, low-risk work. For
 medium or large work, or high-risk work, install the subagents or use an
 agent that has them. If you do not, the review step asks you to continue in
@@ -58,16 +58,18 @@ model names can be injected at install time (and Codex does not start a subagent
 whose definition is a symlink). Run `install.sh --agent codex` (or `agy`) again
 after an update.
 
-No model name is kept in this repository, because model names change and
-are withdrawn. On Claude Code the subagents use family aliases, which
-follow new releases. On Codex each subagent uses the model of the session,
-unless you name one at install time:
+Each subagent uses the model of the session (`inherit` on Claude Code). The
+tiers change only the effort: `fast` is `low`, `standard` is `medium`,
+`strong` is `high`, `top` is `xhigh`. A smaller model writes worse code
+and costs more in total (see "Why one model" in
+`skills/work-route/reference/tiers.md`). On Codex you can still name a model
+at install time:
 
 ```bash
 ./install.sh --agent codex --fast-model <cheap model> --strong-model <strong model>
 ```
 
-`--fast-model` is for the scout, which only reads and summarises.
+`--fast-model` is optional, for the scout only, which only reads and summarises.
 `--strong-model` is for the architect and the reviewer. When a model is
 withdrawn, run the command again with the new name.
 
@@ -111,7 +113,7 @@ Other work-flow skills: `work-research` (searches outside the repository
 for prior art and design inspiration; steps 2 to 5 call it when they need
 it, switch `research`), `work-prototype` (a flowchart, HTML UI variants, or a
 clickable logic demo of the options; `work-propose` calls it when the options
-differ in what the user sees, switch `prototype`), `work-route` (which model tier and which subagent does each
+differ in what the user sees, switch `prototype`), `work-route` (which tier, a model and an effort level, and which subagent does each
 part), `work-retro` (finds mistakes of the workflow that repeat),
 `work-env-retro` (proposes changes to the environment of the agent after a
 session: navigation, checks, instruction files, tools),
@@ -151,7 +153,7 @@ apply on `full-auto`:
 | Key | Sets |
 | --- | ---- |
 | `work-flow-defaults:` | the preset and switches for each run (also read from the user's instruction file for all projects; the project line has priority) |
-| `models:` | the model for each tier: `fast`, `standard`, `strong`, `top` |
+| `models:` | optional: a model and effort for a tier (`fast`, `standard`, `strong`, `top`); default: the session model at `low`, `medium`, `high`, `xhigh` |
 | `checks:` | the commands for tests, lint, type-check, and build |
 | `environments:` | how to get to local, dev, staging, and production logs; `data: disposable` on `local` lets a run reset local data with no question |
 | `docs:` | where the glossary and the decision records are |

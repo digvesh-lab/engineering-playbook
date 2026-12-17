@@ -18,7 +18,7 @@ budgets: {tries: 3, rounds: 2}
 risk: low
 size: small
 cost: balanced
-models: {fast: , standard: , strong: , top: }
+models: {fast: <model>/low, standard: <model>/medium, strong: <model>/high, top: <model>/xhigh}
 main-model: m (recommended: standard; user chose: standard)
 routing: not active (small)
 review-independent: no

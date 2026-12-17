@@ -4,8 +4,8 @@
 # Usage: install.sh [--agent claude|codex|kiro|agy] [--fast-model NAME] [--strong-model NAME] [--no-hooks] [--uninstall]
 # claude: also adds the work-flow guard hooks to ~/.claude/settings.json (backup: settings.json.bak).
 # --no-hooks skips that; --uninstall removes them.
-# --fast-model and --strong-model (codex, agy): the model for the scout, and for the architect and
-# reviewer. Without them each subagent uses the model of the session. No model name is kept in
+# --fast-model and --strong-model (codex, agy): optional; the model for the scout (read-only work
+# only), and for the architect and reviewer. Without them each subagent uses the model of the session. No model name is kept in
 # this repository, because model names change.
 set -euo pipefail
 src="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -85,7 +85,7 @@ if [[ -n "$agents_dest" && -d "$src/adapters/$agent/agents" ]]; then
   fi
 elif [[ $uninstall -eq 0 ]]; then
   echo "note: no subagent definitions for $agent. work-flow runs in one thread:" >&2
-  echo "      no model routing, and the review of medium or large work needs a new thread." >&2
+  echo "      no routing by tier, and the review of medium or large work needs a new thread." >&2
 fi
 
 if [[ "$agent" == claude ]]; then
