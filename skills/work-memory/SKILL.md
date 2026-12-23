@@ -171,7 +171,8 @@ Write draft entries from the state file:
 
 - `index.md`: replace the `in-progress` line of this run. End the line with the counts that
   `work-retro` reads: `pf=<process failures> tries=<fix attempts>
-  rounds=<review rounds> dis=<disagreements> asked=<questions on auto steps>`.
+  rounds=<review rounds> dis=<disagreements> asked=<questions on auto steps>
+  flow=<short | full>`.
 - `areas/<area>.md`: the updated explanation, the new score, new gotchas.
 - `sources.md`: new facts and open assumptions. Store a sample as its shape
   ("12 of 400 notices are supplements"), never the records.

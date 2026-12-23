@@ -42,7 +42,7 @@ go up because a task feels important. Do not stay on a tier that fails.
 | Setting | Effect |
 | ------- | ------ |
 | `cost=balanced` (default) | the table |
-| `cost=cheap` | each `strong` cell in the small and medium columns becomes `standard`; the floors and the high-risk column do not change |
+| `cost=cheap` | each `strong` cell in the small and medium columns becomes `standard`; the floors, the high-risk column, and the review of the short path do not change |
 | `cost=best` | the assess verdict, propose, build, and review use `strong` for each size; scouts stay on `fast` |
 
 - One step: `build.model=strong`, `review.model=standard`. This has priority over the table.

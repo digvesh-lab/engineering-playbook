@@ -123,6 +123,14 @@ records, and GitHub when `gh` is available; changes nothing),
 
 The contract is `skills/work-flow/SKILL.md`. Each step skill obeys it.
 
+### The short path
+
+A small or medium task with low risk skips explain, grill, clean, and prune.
+It keeps the tests and 1 independent review, with at most 2 reviews.
+`work-assess` selects the path. Set `flow=short` or `flow=full` in the
+message or in `work-flow-defaults:` to select it yourself. It is a trial. Detail:
+`skills/work-flow/reference/short-path.md`.
+
 ### Switches and automation
 
 Each step has a switch: `manual` (the step shows its result and waits) or

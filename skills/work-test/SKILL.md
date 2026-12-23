@@ -95,4 +95,5 @@ item 6 again if one of them changed something.
 
 ## Next
 
-`work-clean`
+`work-clean`. On the short path, record clean and prune as `skip (short path)`
+in the edit that passes this step, and go to `work-review`.

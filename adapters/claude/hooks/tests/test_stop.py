@@ -78,6 +78,26 @@ class StopProblems(TempCase):
                                'prune is passed but earlier step test is still pending',
                                'review is passed but earlier step test is still pending'])
 
+    def test_short_path_order(self):
+        skip = 'skip (short path)'
+        early = dict(explain=skip, grill=skip)
+        later = dict(ship='pending', remember='pending')
+        ok = {
+            'waits at propose': dict(early, propose='pending', build='pending', test='pending', clean='pending',
+                                     prune='pending', review='pending', **later),
+            'review next': dict(early, clean=skip, prune=skip, review='pending', **later),
+            'review loop': dict(early, build='redo', test='redo', clean='redo', prune='redo', review='redo', **later),
+            'back to full': dict(explain='pending', grill='pending', propose='redo', build='redo', test='redo',
+                                 clean='pending', prune='pending', review='pending', **later),
+        }
+        for name, steps in ok.items():
+            with self.subTest(name):
+                self.assertEqual(self.problems(run_text(branch='', steps=states(**steps))), [])
+        too_early = dict(early, build='pending', test='pending', clean=skip, prune=skip, review='pending', **later)
+        out = self.problems(run_text(branch='', steps=states(**too_early)))
+        self.assertEqual(len(out), 2)
+        self.assertIn('clean is skip', out[0])
+
     def test_commit_not_recorded(self):
         head = self.feature_branch()
         steps = states(ship='pending', remember='pending')

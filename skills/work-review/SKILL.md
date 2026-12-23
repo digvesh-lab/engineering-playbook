@@ -53,7 +53,8 @@ does it do what the spec says.
 - The fixed point is the `review-base` in the state file.
 - The spec is the "Requirements" in the state file.
 - The orchestrator starts 2 `flow-reviewer` calls in parallel, one for each
-  axis. A reviewer does not start other subagents.
+  axis. A reviewer does not start other subagents. On the short path, start 1
+  reviewer for the 2 axes (see `reference/short-path.md` in `work-flow`).
 - The orchestrator puts the 2 results into one list of findings.
 
 The checklist, the grades, and the score table in this skill always apply.

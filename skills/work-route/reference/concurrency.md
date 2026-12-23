@@ -79,7 +79,7 @@ read or check lane.
   the step table if that is lower.
 - Start at most 1 speculative batch for each step.
 - With `cost=cheap`, start only the baseline proxy.
-- Do not start a proxy for a step that a `:skip` switch skips.
+- Do not start a proxy for a step that a `:skip` switch or the short path skips.
 
 ## Valid results
 
