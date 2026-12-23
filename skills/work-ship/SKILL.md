@@ -33,12 +33,30 @@ not verified, and what did not reach the goal. If there is nothing, say so.
 
 1. Run `git fetch`. If the state file records `remote: none`, skip the
    fetch and the push. Write the report, say that there is no remote, and
-   go to step 12. If the base branch moved:
-   - no conflict: put a note in the report and continue
-   - conflict: hard stop. A rebase rewrites history and a merge adds a merge
-     commit. Ask the user which one they want.
+   go to step 12. If `git merge-base --is-ancestor origin/<base> <branch>`
+   fails, the base branch moved: do "Test the merged result" below.
 2. Confirm that all the work is committed. Confirm that the state file and
    local memory are not staged.
+
+## Test the merged result
+
+Two changes can merge with no conflict and still break each other.
+
+1. Add a temporary tree: `git worktree add --detach <run folder>/merge-<hash> <branch>`.
+   In it, run `git merge --no-edit origin/<base>`. The work branch does not change.
+2. Conflict: hard stop. A rebase rewrites history and a merge adds a merge
+   commit. Ask the user which one they want.
+3. No conflict: install the dependencies if necessary. Run all the checks in
+   that tree. If they cannot run there, the result is `unverified`: ask the user.
+4. A check fails that is not in the baseline: run it on `origin/<base>` alone,
+   in the same tree (`git switch --detach origin/<base>`).
+   - It fails there too: the base is broken. List it under "Open items" and continue.
+   - It passes there, or the test does not exist there: the 2 changes break
+     each other. Start the fix loop. If
+     the fix needs the new code of the base, ask before you merge the base
+     into the work branch.
+5. Record `base-checked: <base commit> <result>` in the state file. Remove
+   the tree, also after a conflict: `git worktree remove --force <path>`.
 
 ## Push
 
@@ -49,6 +67,8 @@ Switch: `ship.push`. On auto, pass only if:
 - the branch is not the base branch
 - all earlier steps passed and the work is committed
 - no test result is `unverified`
+- the base did not move, or the merged result passed (a failure that the base
+  also has does not count)
 - `git push -u origin <branch>` works with no force (a force-push is a hard stop)
 
 ## Pull request
@@ -95,7 +115,7 @@ Never merge. Never switch on auto-merge. Only the user merges.
 3. Show the list. On manual (`iterate`), ask which to do. On auto, do the
    `valid` ones that are in the scope. Ask about the others.
 4. The valid items are the task list for a review loop: `work-build`, test,
-   clean, prune, review, then push the new commits.
+   clean, prune, review, then "Before the push" again, then push the new commits.
 5. Offer to write replies for the `not valid` and `unclear` ones. Do not
    post a reply unless the user asks.
 
