@@ -213,9 +213,7 @@ docs/
 
 The rule: write down only what the code cannot tell you. Docs say why, how
 to operate the system, and what the terms mean. What exists and what calls
-what comes from the code. A code graph makes that cheap to read;
-[graphify](https://github.com/Graphify-Labs/graphify) is recommended, and not
-required.
+what comes from the code.
 
 The docs change only when a decision, a run step, a main part, or a term
 changes. A bug fix or a new endpoint needs no docs change.

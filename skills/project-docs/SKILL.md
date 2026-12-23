@@ -5,9 +5,9 @@ description: A minimal docs folder for a repository: overview, architecture, dec
 
 # Project docs
 
-Write down only what the code cannot tell you. The code, and a code graph
-made from it, say what exists and what calls what. Docs say why, how to
-operate the system, and what the terms mean.
+Write down only what the code cannot tell you. The code says what exists
+and what calls what. Docs say why, how to operate the system, and what the
+terms mean.
 
 ## The folder
 
@@ -57,11 +57,7 @@ needs no docs change.
 ## Structure comes from the code, not from docs
 
 To find what exists, what depends on what, and what a change touches, read
-the code. A code graph makes this cheap. Recommended:
-[graphify](https://github.com/Graphify-Labs/graphify), which builds the graph
-from the code with no model cost and updates it after each change. If the
-repository has a graph, query it before you search or read files. If it
-has none, search and read the code. Keep generated graph output out of git.
+the code.
 
 ## Create the docs
 
