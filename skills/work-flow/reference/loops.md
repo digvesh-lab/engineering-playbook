@@ -8,7 +8,8 @@ Part of the `work-flow` contract. The rules in `SKILL.md` have priority.
    - Each attempt needs a different hypothesis. Record each attempt.
    - A revert to the last good commit, then a different approach, is 1 attempt.
    - Do not ask before each attempt. Report when the loop ends.
-2. **Review loop.** `work-review` finds blocking findings. Go back to
+2. **Review loop.** `work-review` finds blocking findings, or `work-ship`
+   finds that the merged result fails. Go back to
    `work-build` with the findings as the task list. Then test, clean, prune,
    and review again. Budget: `rounds`.
 3. **Rework loop.** The approved solution is wrong or not possible, or the
