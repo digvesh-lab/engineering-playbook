@@ -86,6 +86,8 @@ models: {fast: <model>/low, standard: <model>/medium, strong: <model>/high, top:
 main-model: <model of this session>/<effort> (recommended: <model>/<effort>; user chose: <...>)
 routing: active | not active (<reason>)
 review-independent: yes (subagent | new thread) | no
+review-base: <commit of the base that the review compared with>
+base-checked: <base commit> passed | failed (<reason>) | unverified   # only if the base moved before the push
 git-standards: repository convention | git-standards skill | defaults
 env: []
 delivery: single | stacked     # stacked: see "Stacked delivery" in reference/tickets.md
