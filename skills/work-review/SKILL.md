@@ -16,7 +16,10 @@ tier than the builder. Give it only:
 
 - the task summary and the "Requirements"
 - the approved solution and its file list
-- the diff: `git diff <base>...<branch>`
+- the diff: run `git fetch`, then `git diff origin/<base>...<branch>`. A local
+  `<base>` can be old, and then the diff has the commits of other people. With
+  `remote: none`, or for a later stacked piece, use the local `<base>`.
+  Record the commit of the base in the state file as `review-base:`
 - the baseline scores and their reasons, with their source
 
 Do not give it the build conversation or the phase log.
@@ -47,7 +50,7 @@ The borrowed method reviews the diff from a fixed point on 2 axes, each
 with its own reviewer: does the code follow the repository's standards, and
 does it do what the spec says.
 
-- The fixed point is the `base` in the state file.
+- The fixed point is the `review-base` in the state file.
 - The spec is the "Requirements" in the state file.
 - The orchestrator starts 2 `flow-reviewer` calls in parallel, one for each
   axis. A reviewer does not start other subagents.
