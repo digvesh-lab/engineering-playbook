@@ -42,7 +42,9 @@ not verified, and what did not reach the goal. If there is nothing, say so.
 
 Two changes can merge with no conflict and still break each other.
 
-1. Add a temporary tree: `git worktree add --detach <run folder>/merge-<hash> <branch>`.
+1. Add a temporary tree at `.agents/work-flow/runs/<slug>/merge-<hash>`, where
+   `<hash>` is the short commit of the work branch:
+   `git worktree add --detach <path> <branch>`.
    In it, run `git merge --no-edit origin/<base>`. The work branch does not change.
 2. Conflict: hard stop. A rebase rewrites history and a merge adds a merge
    commit. Ask the user which one they want.
@@ -52,11 +54,17 @@ Two changes can merge with no conflict and still break each other.
    in the same tree (`git switch --detach origin/<base>`).
    - It fails there too: the base is broken. List it under "Open items" and continue.
    - It passes there, or the test does not exist there: the 2 changes break
-     each other. Start the fix loop. If
-     the fix needs the new code of the base, ask before you merge the base
-     into the work branch.
+     each other. Do items 5 and 6.
 5. Record `base-checked: <base commit> <result>` in the state file. Remove
-   the tree, also after a conflict: `git worktree remove --force <path>`.
+   the tree, also after a conflict: `git worktree remove --force <path>`. Then
+   remove the run folder if it is empty (`rmdir`).
+6. If the 2 changes break each other, do not push. This is a blocking finding:
+   1. If the fix needs the new code of the base, ask first: "Merge
+      `origin/<base>` into `<branch>` and fix it?" On no, stop. On yes, merge
+      it. The files that the merge brings in are not a change of the scope.
+   2. Start the review loop (see Loops in `work-flow`) with the failure as the
+      task. It uses 1 round. Mark build, test, clean, prune, and review as `redo`.
+   3. After the review passes, do "Before the push" again.
 
 ## Push
 
