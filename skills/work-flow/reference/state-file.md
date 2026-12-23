@@ -80,6 +80,7 @@ risk: low | high (<reason>)
 outside: <n> sources, depth none | light | full (score <n>)   # from work-assess; see reference/outside-sources.md
 escaped: <kind> | n/a          # bugs only
 size: small | medium | large      # from work-propose; medium until then
+flow: short | full (<reason>)     # from work-assess; propose confirms it with the size
 cost: balanced
 parallel: auto                    # or the user's upper limit N
 models: {fast: <model>/low, standard: <model>/medium, strong: <model>/high, top: <model>/xhigh}

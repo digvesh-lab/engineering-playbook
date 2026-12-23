@@ -18,7 +18,9 @@ user approves a solution.
    call `work-research` for prior art before you design the options.
    Cite each finding that an option uses, with its label.
 4. Design each option against the "Requirements" in the state file.
-5. Offer 1 to 3 options. Label each:
+5. Offer 1 to 3 options. On the short path, offer 1. If a second option is a
+   real choice, or the size is `large`, change to the full path (see
+   `reference/short-path.md` in `work-flow`). Label each:
    - **Aligned**: fits the current design. Uses existing patterns, helpers, and conventions.
    - **Upgrade**: makes the design better. Say what changes, why it is
      better, and the cost of the migration.

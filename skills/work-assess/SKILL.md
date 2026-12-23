@@ -42,7 +42,11 @@ Read the state file first.
      includes "not reproduced on a permitted environment".
    - `no-go`: not necessary (done, by design, duplicate, or harmful).
    - `answered`: only for a `question`. The answer is in the state file.
-10. Write to the state file: type, base, summary, environment, risk, the
+10. Select the path: `flow: short` or `flow: full`, with the reason. Follow
+    `reference/short-path.md` in `work-flow`. For `short`, write the
+    "Requirements" now, and record explain and grill as `skip (short path)` in
+    the edit that passes this step.
+11. Write to the state file: type, base, summary, environment, risk, the
     outside sources and the depth, verdict, evidence. Each evidence item
     has its source and its environment: `file:line` with a short snippet,
     a command and its output, a commit, or a link.
@@ -130,4 +134,5 @@ mode. The run ends. This is not a hard stop.
 
 ## Next
 
-`work-explain`, or `work-memory` (record) for a `question`.
+`work-explain`; `work-propose` on the short path; or `work-memory` (record)
+for a `question`.

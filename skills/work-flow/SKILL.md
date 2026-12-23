@@ -8,7 +8,7 @@ description: Contract and start point for coding work: a chain of 12 steps from 
 This skill is the contract. The step skills do the work and obey this file.
 
 ```
-/work-flow <task> [preset] [step:manual|auto ...] [tries=N] [rounds=N] [cost=...] [parallel=auto|N] [env:...]
+/work-flow <task> [preset] [step:manual|auto ...] [tries=N] [rounds=N] [flow=auto|short|full] [cost=...] [parallel=auto|N] [env:...]
 /work-flow resume [slug]      continue a run (no slug: list the runs and ask which)
 /work-flow feedback [slug]    bring PR comments or CI failures into the loop
 /work-flow status             list the runs and their state
@@ -207,9 +207,17 @@ steps in this order. Start a step only when the previous step passed.
 - Sub-switches: `build.branch`, `build.commit`, `ship.push`, `ship.pr`.
   `build` and `ship` set both of their sub-switches.
 
+## The short path
+
+A small or medium task with low risk does not need all 12 steps. At the end
+of `work-assess`, record `flow: short | full (<reason>)`. The short path skips
+explain, grill, clean, and prune. It keeps the tests and 1 independent review,
+with at most 2 reviews. All hard stops apply. Default: `flow=auto`. Conditions, order, and
+the change to the full path: `reference/short-path.md`.
+
 ## Setting the switches
 
-- One step: `propose:manual`, `clean:auto`. `:skip` exists for `explain`, `grill`, `research`, `prototype`, and `tickets`.
+- One step: `propose:manual`, `clean:auto`. `:skip` exists for `explain`, `grill`, `research`, `prototype`, and `tickets`. Only the short path skips `clean` and `prune`.
 - Presets: `default`, `manual`, `guided`, `auto` (all auto except `ship`), `full-auto` (all auto).
   On `full-auto` the auto conditions of each step and the hard stops continue to apply.
 - A limit makes an auto switch narrower, for example `propose:auto(size<=small)`.
@@ -281,7 +289,7 @@ Detail: `reference/environments.md`.
 Good work is first. Cheap work is second. Cost never makes a quality rule
 weaker. `work-route` has the rules. Read it at the start of each run.
 
-Speed comes from concurrency, not from fewer steps. Read work runs in
+Speed comes from concurrency. Only the short path has fewer steps. Read work runs in
 parallel proxy tasks. While the user answers a question, a speculative
 proxy prepares the next step. Only 1 agent edits a work tree at a time.
 See "Concurrency and proxy tasks" in `work-route`.
@@ -334,6 +342,7 @@ all of them at the start.
 | ---- | ------------ |
 | `reference/state-file.md` | you create or resume a run |
 | `reference/switches.md` | the user sets a preset, a limit, or an unusual switch |
+| `reference/short-path.md` | assess selects the path, or the run has `flow: short` |
 | `reference/task-types.md` | you select the type or need the proof for it |
 | `reference/environments.md` | a task needs more than `local` |
 | `reference/checks.md` | you run the checks for the first time in a run |

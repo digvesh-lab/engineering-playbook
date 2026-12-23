@@ -56,7 +56,9 @@ in `reference/tiers.md` of `work-route`.
 6. If the approved solution is wrong or not possible, stop. Report what you
    found. Go to the rework loop.
 7. If the repository has a changelog or docs for this area, add the entry.
-8. Record in the state file: the files changed, the proof, each attempt, the results.
+8. On the short path, use the "Do" lists of `work-clean` and `work-prune` on
+   the new code before the commit. Then run the checks again.
+9. Record in the state file: the files changed, the proof, each attempt, the results.
 
 ## Borrowed method
 

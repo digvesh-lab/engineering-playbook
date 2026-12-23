@@ -107,6 +107,7 @@ main effort one time at the start:
 | Situation | Recommended main effort |
 | --------- | ----------------------- |
 | `cost=cheap` | `medium` |
+| `flow: short` | `medium` |
 | `cost=balanced`; small, low risk, most steps manual | `medium` |
 | `cost=balanced`; large or high risk, or most steps auto | `high` (no person checks each step) |
 | `cost=best` | `high`, or `xhigh` |
@@ -169,6 +170,10 @@ size, use `medium`.
 | review | review and score | standard | strong | strong |
 | ship | report, push, PR body | fast | fast | fast |
 | remember | write draft memory entries | fast | fast | fast |
+
+On the short path, build is `standard` and review is `strong` for each size.
+Build can run in the main thread: token rule 7 does not apply to it. See
+`reference/short-path.md` in `work-flow`.
 
 ## Checks go to the scout
 
