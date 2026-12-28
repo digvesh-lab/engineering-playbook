@@ -61,17 +61,22 @@ const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/
 
 // Shows only the run whose `session:` line names this session (id taken from its scratchpad or transcript path).
 const newestRun = async ($: any): Promise<Run | null> => {
-  let entries: { name: string; kind: string; mtimeMs: number }[]
+  let entries: { name: string; kind: string; mtimeMs: number; isLink?: boolean }[]
   try {
     const info = await $.session.info()
-    var sid = UUID.exec(info.scratchpadDir || info.transcriptPath || '')?.[0]
+    var sid = UUID.exec(info.scratchpadDir || '')?.[0] ?? UUID.exec(info.transcriptPath || '')?.[0]
     entries = await $.fs.list(RUNS_DIR)
   } catch {
     return null
   }
   if (!sid) return null
-  const files = entries
-    .filter(f => f.kind === 'file' && /\.md$/.test(f.name) && !/\.notes\.md$/.test(f.name))
+  const runs = entries.filter(
+    f => (f.kind === 'file' || f.isLink) && /\.md$/.test(f.name) && !/\.notes\.md$/.test(f.name),
+  )
+  // The list gives no time for a link, and the file it points at can be gone.
+  const timeOf = async (f: { name: string; mtimeMs: number; isLink?: boolean }): Promise<number> =>
+    f.isLink ? $.fs.stat(`${RUNS_DIR}/${f.name}`).then((s: any) => s.mtimeMs, () => 0) : f.mtimeMs
+  const files = (await Promise.all(runs.map(async f => ({ name: f.name, mtimeMs: await timeOf(f) }))))
     .sort((a, b) => b.mtimeMs - a.mtimeMs)
   for (const f of files) {
     try {
