@@ -22,7 +22,7 @@ format.
 subagents, and the guard hooks. The hooks need `python3`.
 
 ```bash
-claude plugin marketplace add digvesh-lab/engineering-playbook
+claude plugin marketplace add exactbee/engineering-playbook
 claude plugin install exactbee@exactbee
 ```
 
@@ -51,8 +51,8 @@ and turn on auto-update. If you added the marketplace from a clone, run
 **Skills, on any agent.** Needs Node.js.
 
 ```bash
-npx skills add digvesh-lab/engineering-playbook -g          # all skills, for the user
-npx skills add digvesh-lab/engineering-playbook -g -a codex # one agent
+npx skills add exactbee/engineering-playbook -g          # all skills, for the user
+npx skills add exactbee/engineering-playbook -g -a codex # one agent
 ```
 
 This installs the skills only. It does not install the subagents.
@@ -61,7 +61,7 @@ This installs the skills only. It does not install the subagents.
 `git pull` updates them.
 
 ```bash
-git clone https://github.com/digvesh-lab/engineering-playbook
+git clone https://github.com/exactbee/engineering-playbook
 cd engineering-playbook
 ./install.sh --agent claude     # or: codex, kiro, agy
 ./install.sh --agent claude --uninstall
@@ -274,7 +274,7 @@ substantial part of it, must keep the copyright notice and the licence text.
 
 The work-flow contract, the step skills, `work-route`, `work-retro`, the
 subagent definitions, `git-standards`, and `project-docs` are the
-work of [digvesh-lab](https://github.com/digvesh-lab).
+work of [exactbee](https://github.com/exactbee).
 
 The files in `skills/work-flow/borrowed/` are copies from
 [mattpocock/skills](https://github.com/mattpocock/skills), under their own
