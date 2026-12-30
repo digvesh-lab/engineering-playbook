@@ -16,10 +16,11 @@ Run these before you say that a change is done:
 
 ```bash
 python3 skills/skill-standards/scripts/check.py skills      # skill rules; 0 ERROR lines
-python3 -m pytest -q adapters/claude/hooks/tests            # the guard hooks
+python3 -m unittest discover -s adapters/claude/hooks/tests # hooks, plugin, adapters, installer
 ```
 
-Run the hook tests only when you change `adapters/claude/hooks/`. The check
+Run the tests when you change a file in `adapters/`, `.claude-plugin/`, or
+`install.sh`. GitHub runs both checks on each pull request. The check
 script does not check the wiring. Search for the name of a similar skill
 (`rg -n work-research skills README.md`) and confirm each place.
 
@@ -31,7 +32,7 @@ script does not check the wiring. Search for the name of a similar skill
 | a subagent in `adapters/claude/agents/` | the same subagent in `adapters/agy/agents/` and `adapters/codex/agents/` |
 | the guard logic | `adapters/claude/hooks/work_flow_lib.py` (decisions), `work_flow_guard.py` (hook entry), and a test in `tests/` |
 | the hook events | `EVENTS` in `adapters/claude/hooks/install_hooks.py`, `test_install.py`, and `adapters/claude/plugin/hooks.json` |
-| a file of the plugin | `.claude-plugin/plugin.json`; raise its `version` for each release |
+| a skill, a Claude Code subagent, a hook, or a file of the plugin | `version` in `.claude-plugin/plugin.json`: the last number for a fix, the middle number for a feature. Users get no update without it, and the GitHub check fails |
 
 ## Rules
 

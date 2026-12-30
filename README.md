@@ -36,6 +36,18 @@ install to the plugin, or back, run this in the clone:
 adapters/claude/plugin/switch.sh to-plugin   # or: back
 ```
 
+End each work-flow session first. The script stops while one is open.
+
+**Update the plugin.** Run this and start Claude Code again:
+
+```bash
+claude plugin update exactbee@exactbee
+```
+
+For automatic updates, open `/plugin`, go to Marketplaces, select `exactbee`,
+and turn on auto-update. If you added the marketplace from a clone, run
+`git pull` in the clone and start a new session.
+
 **Skills, on any agent.** Needs Node.js.
 
 ```bash
