@@ -1,6 +1,7 @@
 ---
 name: work-env-retro
 description: Environment retrospective for work-flow. Reads a session and proposes changes to what the agent works in (navigation pointers, automated checks, coding standards, instruction files, tools, access to information), most severe first. Changes nothing itself. Use only when the user asks for an environment retro or runs /work-env-retro.
+argument-hint: "[<slug>]"
 disable-model-invocation: true
 ---
 

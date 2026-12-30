@@ -1,6 +1,7 @@
 ---
 name: work-borrow-update
 description: Gets or updates the skills that work-flow borrows from mattpocock/skills, shows what changed, and replaces the local copies only after the user approves. Use only when the user runs /work-borrow-update.
+argument-hint: "[check | <skill> | add <skill> | remove <skill>]"
 disable-model-invocation: true
 ---
 

@@ -30,6 +30,9 @@ agent takes the same path on each run.
 - `description`: the job, then the triggers.
 - `disable-model-invocation: true`: only for a skill that only the user starts.
   Then the description is a 1-line summary for the user.
+- `argument-hint: "<text>"`: only for a skill that the user starts with
+  arguments. The host can show it after the name while the user types. Put it in
+  double quotes. Put the default value first in a list: `[flow=auto|short|full]`.
 - No other fields.
 
 ## Description

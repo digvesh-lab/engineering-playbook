@@ -1,6 +1,7 @@
 ---
 name: work-standup
 description: Standup report for work-flow. Writes a yesterday, today, and blockers update from git, the run records, and GitHub. Changes nothing. Use when the user asks for a standup or runs /work-standup.
+argument-hint: "[since=<date>] [run=<slug>] [audience=client|team] [format=markdown|plain] [detail=on]"
 ---
 
 # Standup: what changed, what is next, what blocks

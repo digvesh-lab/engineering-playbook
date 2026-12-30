@@ -1,6 +1,7 @@
 ---
 name: work-research
 description: Research helper for work-flow. Finds prior art outside the repository and returns findings with links. Use through work-flow when a step needs outside knowledge, or directly with a question.
+argument-hint: "<question>"
 ---
 
 # Research outside the repository

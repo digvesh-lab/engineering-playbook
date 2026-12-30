@@ -1,6 +1,7 @@
 ---
 name: work-flow
 description: Contract and start point for coding work: a chain of 12 steps from the task to a pull request. Use for a bug fix, feature, refactor, performance work, upgrade, tests, or docs change, or to resume a run.
+argument-hint: "<task> [default|manual|guided|auto|full-auto] [flow=auto|short|full] | resume [slug] | feedback [slug] | status"
 ---
 
 # Work flow: the contract
