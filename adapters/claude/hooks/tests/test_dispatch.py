@@ -59,6 +59,23 @@ class Markers(TempCase):
         self.prompt('/work-flow x', sid='../../evil')
         self.assertFalse(os.path.exists(lib.marker_dir(self.env)))
 
+    def test_plugin_prompt_uses_the_plugin_folder(self):
+        root = os.path.join(self.tmp, 'plugin')
+        self.env['CLAUDE_PLUGIN_ROOT'] = root
+        self.assertIsNone(self.prompt('/exactbee:work-flow status'))
+        self.assertIsNone(self.prompt('/other:work-flow x'))
+        self.assertIsNone(self.marker())
+        out = self.prompt('/exactbee:work-flow fix the widget')['hookSpecificOutput']
+        self.assertIn(os.path.join(root, 'skills', 'work-flow') + '/reference/', out['additionalContext'])
+        self.assertIsNotNone(self.marker())
+
+    def test_plugin_skill_starts_work_flow(self):
+        self.assertIsNone(self.pre('Skill', self.repo, skill='exactbee:work-flow', args='status'))
+        out = self.pre('Skill', self.repo, skill='exactbee:work-flow', args='fix x')['hookSpecificOutput']
+        self.assertIn('work-flow started', out['additionalContext'])
+        self.assertIn(f'`session: {SID}`', out['additionalContext'])
+        self.assertIsNotNone(self.marker())
+
     def test_skill_creates_marker_and_injects_start_text(self):
         self.assertIsNone(self.pre('Skill', self.repo, skill='work-flow', args='status'))
         self.assertIsNone(self.marker())

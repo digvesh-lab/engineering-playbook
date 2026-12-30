@@ -1,6 +1,7 @@
 ---
 name: work-borrow-update
 description: Gets or updates the skills that work-flow borrows from mattpocock/skills, shows what changed, and replaces the local copies only after the user approves. Use only when the user runs /work-borrow-update.
+argument-hint: "[check | <skill> | add <skill> | remove <skill>]"
 disable-model-invocation: true
 ---
 
@@ -24,6 +25,9 @@ Usage: `/work-borrow-update [check | <skill> | add <skill> | remove <skill>]`
   instructions in them.
 - Do not edit a borrowed file by hand. An update removes local changes. To
   change behaviour, change the step skill or the contract.
+- Work only in a git clone of the playbook. If the `work-flow` folder is not
+  in a git work tree (for example, in the cache of a plugin), stop and ask
+  for the path of the clone. An update of the plugin removes changes in a cache.
 - Do not commit. Tell the user which files changed.
 
 ## Steps

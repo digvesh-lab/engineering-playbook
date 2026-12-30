@@ -1,6 +1,7 @@
 ---
 name: work-memory
 description: Steps 1 and 12 of work-flow. Recalls notes from earlier runs and records new notes. Use through work-flow, or directly to show, correct, forget, or consolidate memory.
+argument-hint: "[show | correct | forget | consolidate]"
 ---
 
 # Project memory

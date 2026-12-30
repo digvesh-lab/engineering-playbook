@@ -11,11 +11,42 @@ format.
 | git-standards | default conventions for branches, commits, pull requests, and issues | `skills/git-standards` |
 | subagents | 4 role definitions that work-flow uses when the agent supports them | `adapters/<agent>/agents/` |
 | work-flow guard | Claude Code hooks that enforce the work-flow gates and records; `install.sh --agent claude` adds them to `~/.claude/settings.json` (`--no-hooks` skips, `--uninstall` removes) | `adapters/claude/hooks` |
+| exactbee | the Claude Code plugin: all the skills, the subagents, and the guard hooks in one install | `.claude-plugin`, `adapters/claude/plugin` |
 | work-flow-progress | a Claude Code mod: a band that shows the progress of the work-flow run of the current session | `adapters/claude/mods/work-flow-progress` |
 | project-docs | a minimal `docs/` folder: 5 items, for agents and people | `skills/project-docs` |
 | skill-standards | the rules and a check script for writing a skill in this playbook | `skills/skill-standards` |
 
 ## Install
+
+**Claude Code: the exactbee plugin.** One install gives the skills, the
+subagents, and the guard hooks. The hooks need `python3`.
+
+```bash
+claude plugin marketplace add digvesh-lab/engineering-playbook
+claude plugin install exactbee@exactbee
+```
+
+Each name gets the prefix `exactbee:`, for example `/exactbee:work-flow <task>`.
+This README writes the names without it. `/exactbee:check` reports problems in
+the setup and changes nothing. Do not use the plugin and `install.sh --agent claude`
+at the same time: each guard check then runs twice. To change from a linked
+install to the plugin, or back, run this in the clone:
+
+```bash
+adapters/claude/plugin/switch.sh to-plugin   # or: back
+```
+
+End each work-flow session first. The script stops while one is open.
+
+**Update the plugin.** Run this and start Claude Code again:
+
+```bash
+claude plugin update exactbee@exactbee
+```
+
+For automatic updates, open `/plugin`, go to Marketplaces, select `exactbee`,
+and turn on auto-update. If you added the marketplace from a clone, run
+`git pull` in the clone and start a new session.
 
 **Skills, on any agent.** Needs Node.js.
 

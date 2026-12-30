@@ -35,8 +35,8 @@ Part of the `work-flow` contract. The rules in `SKILL.md` have priority.
   a time. A step's start is when it begins; its end is when it passes. Time
   that waits for the user's answer is in the step line, as `wait: <minutes>`,
   so that `work-retro` can compare the agent's time and the user's time.
-- **Session id.** The id that the host gives this session. If the host has
-  no id but has a scratchpad path `.../<uuid>/scratchpad`, use that uuid.
+- **Session id.** The id that the host or the start message of the guard hook
+  gives this session. If there is no id but has a scratchpad path `.../<uuid>/scratchpad`, use that uuid.
   Write the line as `session: <id>` with nothing after the id. If there is
   no id, omit the line.
 

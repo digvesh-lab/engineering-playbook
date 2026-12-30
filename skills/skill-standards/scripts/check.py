@@ -40,9 +40,11 @@ def check(folder):
         return ["no frontmatter"], []
     if fields.get("name") != folder.name:
         errors.append(f"name '{fields.get('name')}' is not the folder name")
-    extra = set(fields) - {"name", "description", "disable-model-invocation"}
+    extra = set(fields) - {"name", "description", "argument-hint", "disable-model-invocation"}
     if extra:
         errors.append(f"frontmatter has extra fields: {sorted(extra)}")
+    if not re.fullmatch(r'"[^"]+"', fields.get("argument-hint", '"-"')):
+        errors.append("argument-hint is not a text in double quotes")
     desc = fields.get("description", "")
     user_only = fields.get("disable-model-invocation") == "true"
     if not desc:

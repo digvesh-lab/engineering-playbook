@@ -1,6 +1,7 @@
 ---
 name: work-retro
 description: Retrospective for work-flow. Finds mistakes of the workflow that repeat across runs, and proposes one fix for each. Changes nothing. Use only when the user asks for a retro or runs /work-retro.
+argument-hint: "[<slug> | session]"
 ---
 
 # Retro: find what the workflow gets wrong

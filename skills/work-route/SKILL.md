@@ -137,6 +137,10 @@ large files or long tool output.
 | `flow-architect` | strong | no | difficult causes, solution design, rework |
 | `flow-reviewer` | strong | no | the independent review and the score |
 
+A host can put a package name before the name of a skill or subagent, for
+example `<package>:flow-worker`. Use the name that the host lists, in calls
+and in the commands that you give to the user.
+
 The `effort:` line in a subagent file is its default. Pass the effort of
 the tier with each call (the host's per-call effort setting, see
 `reference/hosts.md`). Pass a model only when the map gives that tier a
