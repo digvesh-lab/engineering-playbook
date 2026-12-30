@@ -2,7 +2,7 @@
   "name": "exactbee",
   "description": "The exactbee plugin: the work-flow skills, subagents, and guard hooks.",
   "owner": {
-    "name": "digvesh-lab"
+    "name": "exactbee"
   },
   "plugins": [
     {
