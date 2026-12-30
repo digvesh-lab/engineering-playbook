@@ -424,8 +424,9 @@ def skill_starts_work_flow(tool_input):
     return not str(tool_input.get('args') or '').strip().startswith('status')
 
 
-def start_context(skill_real):
-    return (f'work-flow started: create or resume the state file before any other tool. '
+def start_context(skill_real, sid=None):
+    session = f'Its session line is `session: {sid}`. ' if sid else ''
+    return (f'work-flow started: create or resume the state file before any other tool. {session}'
             f'Read the reference files at {skill_real}/reference/.')
 
 

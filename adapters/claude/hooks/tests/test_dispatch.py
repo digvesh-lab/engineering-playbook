@@ -73,6 +73,7 @@ class Markers(TempCase):
         self.assertIsNone(self.pre('Skill', self.repo, skill='exactbee:work-flow', args='status'))
         out = self.pre('Skill', self.repo, skill='exactbee:work-flow', args='fix x')['hookSpecificOutput']
         self.assertIn('work-flow started', out['additionalContext'])
+        self.assertIn(f'`session: {SID}`', out['additionalContext'])
         self.assertIsNotNone(self.marker())
 
     def test_skill_creates_marker_and_injects_start_text(self):

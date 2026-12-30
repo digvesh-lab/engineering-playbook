@@ -100,7 +100,7 @@ def _note_run_file(ctx, path):
 def _start_text(ctx):
     root = ctx.env.get('CLAUDE_PLUGIN_ROOT') or lib.claude_home(ctx.env)
     skill_real = os.path.realpath(os.path.join(root, 'skills', 'work-flow'))
-    return ' '.join([lib.start_context(skill_real), lib.read_block_warning(skill_real)])
+    return ' '.join([lib.start_context(skill_real, ctx.sid), lib.read_block_warning(skill_real)])
 
 
 def on_prompt(ctx):
