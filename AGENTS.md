@@ -30,7 +30,8 @@ script does not check the wiring. Search for the name of a similar skill
 | a step or helper skill | the places in "Wiring" in `skill-standards` |
 | a subagent in `adapters/claude/agents/` | the same subagent in `adapters/agy/agents/` and `adapters/codex/agents/` |
 | the guard logic | `adapters/claude/hooks/work_flow_lib.py` (decisions), `work_flow_guard.py` (hook entry), and a test in `tests/` |
-| the hook events | `EVENTS` in `adapters/claude/hooks/install_hooks.py` and `test_install.py` |
+| the hook events | `EVENTS` in `adapters/claude/hooks/install_hooks.py`, `test_install.py`, and `adapters/claude/plugin/hooks.json` |
+| a file of the plugin | `.claude-plugin/plugin.json`; raise its `version` for each release |
 
 ## Rules
 

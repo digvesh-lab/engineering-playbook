@@ -1,0 +1,14 @@
+{
+  "name": "exactbee",
+  "description": "The exactbee plugin: the work-flow skills, subagents, and guard hooks.",
+  "owner": {
+    "name": "digvesh-lab"
+  },
+  "plugins": [
+    {
+      "name": "exactbee",
+      "source": "./",
+      "description": "A coding workflow from task to pull request."
+    }
+  ]
+}

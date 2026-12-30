@@ -1,0 +1,20 @@
+{
+  "name": "exactbee",
+  "version": "0.1.0",
+  "description": "The work-flow skills, their 4 subagents, and the guard hooks: one install takes a coding task from assessment to a pull request.",
+  "author": {
+    "name": "digvesh-lab"
+  },
+  "repository": "https://github.com/digvesh-lab/engineering-playbook",
+  "license": "MIT",
+  "agents": [
+    "./adapters/claude/agents/flow-architect.md",
+    "./adapters/claude/agents/flow-reviewer.md",
+    "./adapters/claude/agents/flow-scout.md",
+    "./adapters/claude/agents/flow-worker.md"
+  ],
+  "commands": [
+    "./adapters/claude/plugin/commands/check.md"
+  ],
+  "hooks": "./adapters/claude/plugin/hooks.json"
+}

@@ -12,6 +12,10 @@ with what you see in the session, use what you see and tell the user.
 | Kiro | `AGENTS.md`, and steering files in `.kiro/steering/` | `~/.kiro/skills/` | `~/.kiro/agents/` (custom agents do not load skills by default) | not verified | not verified |
 | a different host | `AGENTS.md` | see the host's documentation | see the host's documentation | not known | not known |
 
+If the skills came as a plugin, the host keeps the skills and the subagent
+definitions in the plugin folder, not in the folders of the table. A plugin
+update replaces that folder, so do not edit a file there.
+
 ## Default tier map
 
 Use this map only if the instruction file, the host settings, and project

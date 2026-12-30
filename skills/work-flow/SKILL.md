@@ -356,7 +356,7 @@ all of them at the start.
 ## Start
 
 1. Read the task, the preset, the switches, the budgets, and the cost setting.
-2. Read `work-route`. If the 4 `flow-` subagents do not exist, follow its
+2. Read `work-route`. If the 4 `flow-` subagents do not exist (with or without a package name before them), follow its
    `reference/no-subagents.md` and give the user its recommendation.
 3. Read `reference/state-file.md`. Create the state file (with its
    `session:` line) and the git exclude entry.

@@ -18,6 +18,8 @@ BASE_NAMES = ('main', 'master', 'dev', 'develop')
 TMP_ROOTS = ('/tmp',)
 NO_BRANCH = ('none', 'not', 'n/a', 'na', '-', 'tbd')
 MARKER_MAX_AGE = 7 * 24 * 3600
+START_SKILLS = ('work-flow', 'exactbee:work-flow')  # the linked install, the plugin
+START_PROMPT_RE = re.compile(r'^\s*/(?:exactbee:)?work-flow(?=\s|$)(?!\s+status\b)')
 
 SID_RE = re.compile(r'^[0-9a-fA-F-]{8,64}$')
 REF_RE = re.compile(r'^[A-Za-z0-9_][\w./-]*$')
@@ -413,12 +415,11 @@ def prod_decision(texts, active, patterns):
 # ---------- UserPromptSubmit / Skill ----------
 
 def prompt_starts_work_flow(prompt):
-    p = prompt or ''
-    return bool(re.match(r'^\s*/work-flow(?=\s|$)', p)) and not re.match(r'^\s*/work-flow\s+status\b', p)
+    return START_PROMPT_RE.match(prompt or '') is not None
 
 
 def skill_starts_work_flow(tool_input):
-    if not isinstance(tool_input, dict) or tool_input.get('skill') != 'work-flow':
+    if not isinstance(tool_input, dict) or tool_input.get('skill') not in START_SKILLS:
         return False
     return not str(tool_input.get('args') or '').strip().startswith('status')
 
