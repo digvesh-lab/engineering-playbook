@@ -74,6 +74,12 @@ cd engineering-playbook
 | `agy` | `~/.agents/skills/` | `~/.gemini/config/agents/` |
 | `kiro` | `~/.kiro/skills/` | not installed |
 
+**Hooks on other agents.** Only Claude Code gets ready-made hooks. On a
+different agent, `/work-flow` offers to write the hook in the format of that
+agent. It shows you the code, asks for your yes, and tests that the hook blocks
+an edit. If a new version changes the hook, it asks again. The answer is in
+`~/.agents/work-flow-hooks`. Detail: `skills/work-flow/reference/hooks.md`.
+
 Install all the `work-*` skills together. `git-standards` and `project-docs`
 work alone. Each step skill reads the
 contract and the reference files in `work-flow`.
