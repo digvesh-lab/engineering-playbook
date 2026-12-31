@@ -228,6 +228,11 @@ a CI check), not one more instruction.
 | `.agents/work-flow/runs/<slug>.md` | the state of 1 run | no |
 | `.agents/work-flow/memory/` | notes across runs | only with `work-memory: shared` |
 
+A run writes them in the original repository folder, also when the code
+changes are in a git worktree. You can then remove the worktree and keep the
+notes. Lessons are saved when the pull request opens. Rejected work leaves 1
+line in `memory/index.md`.
+
 ### Borrowed methods
 
 Some steps use a method file from

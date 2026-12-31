@@ -27,6 +27,7 @@ HEX_RE = re.compile(r'(?<![0-9A-Za-z])[0-9a-f]{7,40}(?![0-9A-Za-z])')
 PROD_LINE_RE = re.compile(r'^\s*[-*]?\s*`?work-flow-prod-files:\s*(.+?)`?\s*$', re.M)
 PROD_FILES_IN_REPO = ('AGENTS.md', 'CLAUDE.md', 'CLAUDE.local.md', os.path.join('.claude', 'CLAUDE.md'))
 TOKEN_SPLIT_RE = re.compile(r'[\s=:\'"`<>(),]+')
+INDEX_PARTS = ('.agents', 'work-flow', 'memory', 'index.md')
 RUN_FILE_RE = re.compile(r'^(.*)/\.agents/work-flow/runs/[^/]+\.md$')
 
 
@@ -239,8 +240,10 @@ def stop_problems(run, git, read_text):
     shipped = (run.steps.get('ship') or '').startswith('passed') if run.type.startswith('question') \
         else run.done('ship')
     if shipped or run.done('remember'):
-        index = os.path.join(run.repo, '.agents', 'work-flow', 'memory', 'index.md')
-        if not index_has_final_line(read_text(index), run.slug):
+        index = os.path.join(run.repo, *INDEX_PARTS)
+        # With `work-memory: shared` the index is committed on the work branch.
+        if not (index_has_final_line(read_text(index), run.slug) or (run.branch and index_has_final_line(
+                git.show(run.repo, f'refs/heads/{run.branch}:{"/".join(INDEX_PARTS)}'), run.slug))):
             out.append(f'step 12 not run (no final line for {run.slug} in {index})')
     return out
 
@@ -273,12 +276,13 @@ def base_set(run_base, origin_head):
 
 def no_run_reason(sid, what):
     return (f'work-flow: this session started work-flow but no state file in .agents/work-flow/runs/ '
+            f'of the original repository folder (the first entry of `git worktree list`) '
             f'has the line `session: {sid}`. Create the state file first, then {what}.')
 
 
 def edit_decision(path, repos, sid, marker_exists, session_runs, branch_of, origin_head_of,
-                  allow_roots=TMP_ROOTS, ignored=lambda repo, path: False):
-    """Return a deny reason, or None to allow."""
+                  allow_roots=TMP_ROOTS, ignored=lambda repo, path: False, home_of=lambda repo: None):
+    """Return a deny reason, or None to allow. A run in the original folder also gates its worktrees."""
     if any(under(path, r) for r in allow_roots):
         return None
     repo = repo_of(path, repos)
@@ -288,7 +292,8 @@ def edit_decision(path, repos, sid, marker_exists, session_runs, branch_of, orig
         return None
     if not session_runs:
         return no_run_reason(sid, f'edit {path}') if marker_exists else None
-    active = choose_active([r for r in session_runs if r.repo == repo], branch_of)
+    homes = (repo, home_of(repo))
+    active = choose_active([r for r in session_runs if r.repo in homes], lambda _: branch_of(repo))
     if active is None:
         return None
     if not active.done('propose'):
@@ -544,6 +549,17 @@ class Git:
     def toplevel(self, d):
         top = self._q(d, 'rev-parse', '--show-toplevel')
         return os.path.realpath(top) if top else None
+
+    def home(self, repo):
+        """Return the original folder of a linked worktree or of the repository itself, or None."""
+        common = self._q(repo, 'rev-parse', '--git-common-dir')
+        if not common:
+            return None
+        common = os.path.realpath(os.path.join(repo, common))
+        return os.path.dirname(common) if os.path.basename(common) == '.git' else None
+
+    def show(self, repo, spec):
+        return self._q(repo, 'show', spec)
 
     def branch(self, repo):
         return self._q(repo, 'symbolic-ref', '--short', '-q', 'HEAD')

@@ -130,6 +130,15 @@ class StopProblems(TempCase):
         write_index(self.repo, fixture('index.md') + '- 2026-11-21 widget | feature | api | PR #3 | done\n')
         self.assertEqual(self.problems(run_text(branch='', steps=steps)), [])
 
+    def test_step12_shared_memory_on_work_branch(self):
+        self.feature_branch()
+        write_index(self.repo, '- 2026-11-21 widget | feature | api | PR #3 | done\n')
+        git(self.repo, 'add', '-f', '.agents')
+        git(self.repo, 'commit', '-q', '-m', 'chore: update work memory')
+        head = git(self.repo, 'rev-parse', 'HEAD')
+        git(self.repo, 'switch', '-q', 'main')
+        self.assertEqual(self.problems(run_text(steps=states(), log=f'- ship {head[:7]}')), [])
+
     def test_step12_not_checked_before_ship(self):
         self.assertEqual(self.problems(run_text(branch='', steps=states(ship='pending', remember='pending'))), [])
 
@@ -157,6 +166,16 @@ class StopEvent(TempCase):
     def test_clean_run_passes(self):
         write_run(self.repo, 'widget', run_text(branch='', steps=states(ship='pending', remember='pending')))
         self.assertIsNone(self.handle('Stop', self.repo))
+
+    def test_run_in_original_folder_seen_from_worktree(self):
+        tree = os.path.join(self.tmp, 'tree')
+        git(self.repo, 'worktree', 'add', '-q', '-b', 'feat/widget', tree)
+        write_run(self.repo, 'widget', run_text(branch='', steps=states(remember='pending')))
+        write_index(tree, '- 2026-11-21 widget | feature | api | PR #3 | done\n')
+        self.make_marker([tree])
+        self.assertIn('step 12 not run', self.handle('Stop', tree)['reason'])
+        write_index(self.repo, '- 2026-11-21 widget | feature | api | PR #3 | done\n')
+        self.assertIsNone(self.handle('Stop', tree))
 
     def test_runs_in_marker_repo(self):
         other = make_repo(self.tmp, 'other')

@@ -95,6 +95,49 @@ class EditGate(TempCase):
         self.assertIsNone(self.marker())
 
 
+class WorktreeGate(TempCase):
+    """The run file is in the original folder. The code changes are in a linked worktree."""
+
+    def setUp(self):
+        super().setUp()
+        self.repo = make_repo(self.tmp)
+        self.tree = os.path.join(self.tmp, 'tree')
+        git(self.repo, 'worktree', 'add', '-q', '-b', 'feat/widget', self.tree)
+        self.src = os.path.join(self.tree, 'a.py')
+
+    def edit(self, cwd):
+        return self.pre('Edit', cwd, file_path=self.src, old_string='a', new_string='b')
+
+    def test_propose_open_denies_edit_in_worktree(self):
+        write_run(self.repo, 'widget', run_text(steps=pending_after('propose')))
+        self.assertTrue(denied(self.edit(self.repo)))
+        self.make_marker([self.tree])
+        self.assertIn('propose has not passed', reason(self.edit(self.tree)))
+
+    def test_propose_passed_allows_edit_in_worktree(self):
+        self.make_marker([self.tree])
+        self.assertIn('original repository folder', reason(self.edit(self.tree)))
+        write_run(self.repo, 'widget', run_text(steps=pending_after('build')))
+        self.assertIsNone(self.edit(self.tree))
+        self.assertIsNone(self.edit(self.repo))
+
+    def test_base_branch_in_worktree_denies(self):
+        write_run(self.repo, 'widget', run_text(steps=pending_after('build')))
+        git(self.tree, 'switch', '-q', '-c', 'dev')
+        self.assertIn('on base branch dev', reason(self.edit(self.repo)))
+
+    def test_branch_of_the_worktree_selects_the_run(self):
+        write_run(self.repo, 'widget', run_text(steps=pending_after('build')))
+        write_run(self.repo, 'later', run_text(branch='feat/later', steps=pending_after('propose')))
+        self.assertIsNone(self.edit(self.repo))
+
+    def test_home(self):
+        g = lib.Git()
+        self.assertEqual(g.home(self.tree), self.repo)
+        self.assertEqual(g.home(self.repo), self.repo)
+        self.assertIsNone(g.home(self.tmp))
+
+
 class EditGatePure(unittest.TestCase):
     def run_(self, steps, base='main'):
         return lib.Run('/r/.agents/work-flow/runs/w.md', run_text(base=base, steps=steps))

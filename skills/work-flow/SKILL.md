@@ -242,7 +242,7 @@ Auto removes the question. Auto does not remove the work.
 ## What the user can answer
 
 `yes`; a change; `back to <step>`; `stop` (pause; continue with `resume`);
-`abort` (end; delete nothing); `do it anyway` (the user confirms a choice
+`abort` (end and reject the work; delete no code); `do it anyway` (the user confirms a choice
 that you advised against). Any other answer is a change request. Silence is
 not a yes. Detail: `reference/switches.md`.
 
@@ -322,7 +322,9 @@ Detail: `reference/language.md`.
 
 ## State file and resuming
 
-- Keep `.agents/work-flow/runs/<slug>.md`. Add `.agents/work-flow/runs/` to `.git/info/exclude`.
+- Keep `.agents/work-flow/runs/<slug>.md` in the original repository folder
+  (the first entry of `git worktree list`), also when you work in a worktree.
+  Add `.agents/work-flow/runs/` to `.git/info/exclude`.
 - Each skill reads the state file first. The state file is the truth. Your
   memory of the conversation is not.
 - `resume <slug>`: read the state file. Check that the branch and the latest
