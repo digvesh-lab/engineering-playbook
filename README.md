@@ -55,7 +55,8 @@ npx skills add digvesh-lab/engineering-playbook -g          # all skills, for th
 npx skills add digvesh-lab/engineering-playbook -g -a codex # one agent
 ```
 
-This installs the skills only. It does not install the subagents.
+This installs the skills only. `/work-flow` offers to add the subagents and the
+hook at the first run.
 
 **Skills and subagents, from a clone.** This links the files, so a
 `git pull` updates them.
@@ -74,11 +75,12 @@ cd engineering-playbook
 | `agy` | `~/.agents/skills/` | `~/.gemini/config/agents/` |
 | `kiro` | `~/.kiro/skills/` | not installed |
 
-**Hooks on other agents.** Only Claude Code gets ready-made hooks. On a
-different agent, `/work-flow` offers to write the hook in the format of that
-agent. It shows you the code, asks for your yes, and tests that the hook blocks
-an edit. If a new version changes the hook, it asks again. The answer is in
-`~/.agents/work-flow-hooks`. Detail: `skills/work-flow/reference/hooks.md`.
+**Hooks and subagents on any other agent.** There is no adapter for each agent.
+`/work-flow` offers to write the hook and the 4 subagents in the format of the
+agent that you use. It shows you the files, asks for your yes, and tests them.
+If a new version changes them, it asks again. Your answers are in
+`~/.agents/work-flow-setup`. Detail: `skills/work-flow/reference/hooks.md` and
+`skills/work-route/reference/subagents.md`.
 
 Install all the `work-*` skills together. `git-standards` and `project-docs`
 work alone. Each step skill reads the

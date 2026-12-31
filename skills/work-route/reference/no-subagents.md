@@ -12,7 +12,7 @@ that installs only skills does not install them.
    > thread. Two things are weaker: no routing by tier, and no independent
    > review. Recommendation: for `small`, `low` risk work, continue. For
    > `medium` or `large` work, or `high` risk work, install the subagents
-   > (`install.sh --agent <host>` in the playbook repository) or use a host
+   > (I can write them for this host after your yes) or use a host
    > that has subagents. If you continue here, the review step asks for a
    > new thread.
 

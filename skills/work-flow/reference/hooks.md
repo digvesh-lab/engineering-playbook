@@ -8,20 +8,20 @@ host. The user approves it first.
 
 ## When to do this
 
-The Start section of `SKILL.md` has the current hooks version. The record is
-`~/.agents/work-flow-hooks`, with 1 line for each host:
-`<host> <version> <state> <path of the hook, or ->`
+The Start section of `SKILL.md` has the current versions. The record is
+`~/.agents/work-flow-setup`, with 1 line for each host and part:
+`<host> <hooks | subagents> <version> <state> <path, or ->`
 
-| The line of this host | Do this |
+| The line of this host and part | Do this |
 | --------------------- | ------- |
 | the current version, and `active`, `declined`, or `unsupported` | continue; say nothing |
-| `untested` | do "Prove it" |
-| no line, or a different version | ask the question below |
+| `untested` | do the proof section of the part |
+| no line, or a different version | ask the question of the part |
 
 If `reference/hosts.md` in `work-route` names a ready-made guard for this host,
 offer that guard. Do not write a hook.
 
-Ask: "This host can block edits before the plan is approved. Add the hook? You
+For the hooks, ask: "This host can block edits before the plan is approved. Add the hook? You
 see the code first." No switch and no preset answers this question, because the
 change is outside the repository. On no, write `declined` and continue the run.
 If no user can answer, continue the run and write no line.

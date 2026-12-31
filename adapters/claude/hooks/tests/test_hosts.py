@@ -38,6 +38,17 @@ class SameAgents(TempCase):
                 for key, name in (('name', 'name'), ('description', 'description'), ('model_reasoning_effort', 'effort')):
                     self.assertEqual(re.search(rf'^{key} = "(.*)"$', text, re.M).group(1), fields[name])
 
+    def test_neutral_roles_match_claude(self):
+        for role in ROLES:
+            fields, body = markdown_agent(read('claude', 'agents', f'flow-{role}.md'))
+            with open(os.path.join(ROOT, 'skills', 'work-route', 'roles', f'flow-{role}.md'), encoding='utf-8') as fh:
+                neutral, neutral_body = markdown_agent(fh.read())
+            with self.subTest(role):
+                self.assertEqual(neutral_body, body.replace('Bash', 'the shell'))
+                self.assertEqual([neutral[k] for k in ('name', 'description', 'effort')],
+                                 [fields[k] for k in ('name', 'description', 'effort')])
+                self.assertEqual(neutral['access'], 'edit' if 'Edit' in fields['tools'] else 'read-only')
+
     def test_agy_matches_claude(self):
         for role in ROLES:
             fields, body = markdown_agent(read('claude', 'agents', f'flow-{role}.md'))
