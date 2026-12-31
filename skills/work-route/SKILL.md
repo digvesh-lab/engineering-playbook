@@ -30,6 +30,7 @@ Read a file when you get to the work that it covers. They are in the
 | `reference/risk.md` | `work-assess` records the risk |
 | `reference/tiers.md` | you split the build into slices, a signal says change the tier, the run has a `cost=` or `<step>.model=` setting other than the default, or a user asks why the tiers use one model |
 | `reference/no-subagents.md` | the 4 `flow-` subagents do not exist |
+| `reference/subagents.md` | the setup check of `work-flow` finds no `subagents` line, a different version, or `untested` |
 | `reference/concurrency.md` | you start a proxy task |
 
 ## Tiers

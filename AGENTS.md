@@ -29,8 +29,9 @@ script does not check the wiring. Search for the name of a similar skill
 | You change | Also change |
 | ---------- | ----------- |
 | a step or helper skill | the places in "Wiring" in `skill-standards` |
-| a subagent in `adapters/claude/agents/` | the same subagent in `adapters/agy/agents/` and `adapters/codex/agents/` |
+| a subagent in `adapters/claude/agents/` | the same subagent in `skills/work-route/roles/`, `adapters/agy/agents/`, and `adapters/codex/agents/`, and the subagents version in the Start section of `skills/work-flow/SKILL.md` |
 | the guard logic | `adapters/claude/hooks/work_flow_lib.py` (decisions), `work_flow_guard.py` (hook entry), and a test in `tests/` |
+| what the guard blocks | `skills/work-flow/reference/hooks.md`, and the `hooks` version in the Start section of `skills/work-flow/SKILL.md` |
 | the hook events | `EVENTS` in `adapters/claude/hooks/install_hooks.py`, `test_install.py`, and `adapters/claude/plugin/hooks.json` |
 | a skill, a Claude Code subagent, a hook, or a file of the plugin | `version` in `.claude-plugin/plugin.json`: the last number for a fix, the middle number for a feature. Users get no update without it, and the GitHub check fails |
 

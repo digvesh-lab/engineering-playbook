@@ -16,6 +16,11 @@ If the skills came as a plugin, the host keeps the skills and the subagent
 definitions in the plugin folder, not in the folders of the table. A plugin
 update replaces that folder, so do not edit a file there.
 
+## Ready-made guard hooks
+
+Only Claude Code has them: from the plugin, or from `install.sh --agent claude`.
+On each other host, follow `reference/hooks.md` in `work-flow`.
+
 ## Default tier map
 
 Use this map only if the instruction file, the host settings, and project

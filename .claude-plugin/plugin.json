@@ -1,6 +1,6 @@
 {
   "name": "exactbee",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "The work-flow skills, their 4 subagents, and the guard hooks: one install takes a coding task from assessment to a pull request.",
   "author": {
     "name": "digvesh-lab"

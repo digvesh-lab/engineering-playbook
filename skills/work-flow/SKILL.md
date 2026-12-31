@@ -23,7 +23,8 @@ The task is an issue number or URL, a ticket, pasted text, or a sentence.
   (`adapters/claude/hooks/`) enforces some of them: the propose gate, the
   base branch, the state file, step 12, and the production files that a
   `work-flow-prod-files:` line lists. On other
-  hosts nothing outside the agent enforces them.
+  hosts the agent can add a hook after the user's yes (`reference/hooks.md`).
+  Without it, nothing outside the agent enforces them.
 - The skills name no agent product. "The host" is the coding agent that
   runs them. "The instruction file" is the project file that the host loads
   at the start: `AGENTS.md`, or `CLAUDE.md`. If the project has the two
@@ -344,6 +345,7 @@ all of them at the start.
 | File | Read it when |
 | ---- | ------------ |
 | `reference/state-file.md` | you create or resume a run |
+| `reference/hooks.md` | the setup check in Start finds no line, a different version, or `untested` |
 | `reference/switches.md` | the user sets a preset, a limit, or an unusual switch |
 | `reference/short-path.md` | assess selects the path, or the run has `flow: short` |
 | `reference/task-types.md` | you select the type or need the proof for it |
@@ -363,6 +365,14 @@ all of them at the start.
    `reference/no-subagents.md` and give the user its recommendation.
 3. Read `reference/state-file.md`. Create the state file (with its
    `session:` line) and the git exclude entry.
-4. Show the model map and the main-thread recommendation. Then show the
+4. Setup versions: `hooks 1`, `subagents 1`. Add
+   `grep -s "^<host> " ~/.agents/work-flow-setup` to the command of item 3.
+   `<host>` is the command that starts this coding agent, for example `mytool`. If a
+   part has no line, a different version, or `untested`, follow its file:
+   - hooks: `reference/hooks.md`. Skip this part if the start message of the
+     guard (`work-flow started:`) is in context.
+   - subagents: `reference/subagents.md` in `work-route`. Skip this part if the
+     4 subagents exist and have no line.
+5. Show the model map and the main-thread recommendation. Then show the
    switches in 1 line.
-5. Run `work-memory` in recall mode.
+6. Run `work-memory` in recall mode.
