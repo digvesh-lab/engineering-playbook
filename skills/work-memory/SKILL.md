@@ -10,7 +10,8 @@ Obeys the contract in `work-flow`.
 
 ## Files
 
-Folder: `.agents/work-flow/memory/`
+Folder: `.agents/work-flow/memory/` in the original repository folder (see
+`reference/state-file.md` in `work-flow`)
 
 | File | Holds | Cap |
 | ---- | ----- | --- |
@@ -129,7 +130,8 @@ and set `last-used`. A note that you read but did not use is not a use.
    - It has no PR: outcome `abandoned`. Add 1 process failure: "step 12 not run".
    - The state file is missing: outcome `unknown (no state file)`.
    On manual, show the lines that you will close and ask. Draft the lessons
-   of each closed run as in step 12, with the `remember` switch.
+   of each closed run that has a PR as in step 12, with the `remember` switch.
+   Delete the state file of each `rejected` run that had no PR.
    If the folder was new in item 1, pass now.
 4. Read `project.md` and `preferences.md` in full.
 5. Find the areas that the task touches. Read those `areas/` files.
@@ -145,7 +147,7 @@ and set `last-used`. A note that you read but did not use is not a use.
    - lessons and preferences that apply
    - the count of process failures in earlier runs
 9. Add 1 to `uses` on each note that changes what a step will do.
-10. If the task repeats an earlier fix or an abandoned run, say so clearly.
+10. If the task repeats an earlier fix, or an abandoned or rejected run, say so clearly.
    Say what occurred the last time.
 
 **End of step.** Ask: "Here is what I remember. Is it correct?"
@@ -166,7 +168,11 @@ Switch: `recall`. On auto, pass only if:
 
 ## Step 12: record
 
-Do this after `work-ship`. Do it also when a run stops or aborts.
+Do this after `work-ship`. An open PR means that the work is accepted. For a
+run with no PR by design (a question, or a push only), the user's yes to the
+result means the same. A stopped run keeps its `in-progress` line and records
+no notes. If the user rejects the work, or closes a PR without a merge, read
+`reference/rejected.md` (in the `work-memory` skill folder) and follow it.
 
 Write draft entries from the state file:
 

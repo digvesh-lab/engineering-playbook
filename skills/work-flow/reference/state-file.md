@@ -3,6 +3,13 @@
 Part of the `work-flow` contract. The rules in `SKILL.md` have priority.
 
 - File: `.agents/work-flow/runs/<slug>.md`. If the slug exists, add `-2`, `-3`.
+- **Original repository folder.** Each `.agents/work-flow/` path in these
+  skills is in the original folder of the repository that the task changes.
+  That is the first entry of `git worktree list`. Write there also when you
+  work in a worktree or the run starts late. Git ignores these files, so a
+  merge does not move them. The code changes stay in the worktree.
+  Exception: with `work-memory: shared`, write the memory folder on the work branch.
+- Write `created:` when you create the file. Do not change it later.
 - At the start, add `.agents/work-flow/runs/` to `.git/info/exclude`. The file is
   then never committed and does not make the working tree dirty.
 - Earlier versions kept runs in `.claude/flow/` and memory in
@@ -60,6 +67,7 @@ Template:
 
 ```
 task: <1 line>
+created: <the output of `date -Iseconds`>
 session: <session id; see "Session id" above>
 ref: <issue or ticket link, if any>
 issues: <each issue that this run created or uses: number, title, parent, blocked by>

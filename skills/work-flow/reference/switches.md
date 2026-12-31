@@ -78,6 +78,6 @@ A limit makes an auto switch narrower. Outside the limit, the step is manual.
 | do it anyway | do it; record it under "Disagreements" |
 | back to `<step>` | go back to that step; mark each later step `redo` |
 | stop | pause; keep the state and the branch; continue with `resume` |
-| abort | end the run; delete and revert nothing; record the run as abandoned; say what is on the branch |
+| abort | end the run; delete and revert no code; record the work as rejected (`reference/rejected.md` of `work-memory`); say what is on the branch |
 
 Any other answer is a change request. Silence is not a yes.

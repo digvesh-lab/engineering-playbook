@@ -216,7 +216,7 @@ Two floors apply to each row:
 Role: <flow-scout | flow-worker | flow-architect | flow-reviewer>
 Step: <step>, part: <part>
 Read first: <absolute path of the step skill file>, section <name>
-State file: .agents/work-flow/runs/<slug>.md, sections: <list>
+State file: <original repository folder>/.agents/work-flow/runs/<slug>.md, sections: <list>
 Job: <one job, as an instruction>
 Scope: <files it can read; files it can change>
 Do not: commit, push, ask the user, change switches, go out of the scope

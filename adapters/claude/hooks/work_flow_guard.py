@@ -67,6 +67,10 @@ class Context:
                 r = os.path.realpath(r)
                 if os.path.isdir(r) and r not in out:
                     out.append(r)
+            for r in list(out):
+                home = self.git.home(r)
+                if home and home not in out:
+                    out.append(home)
             self._repos = out
         return self._repos
 
@@ -129,7 +133,8 @@ def on_pre_tool(ctx, allow_roots):
             return None
         reason = lib.edit_decision(path, ctx.repos(), ctx.sid, ctx.marker is not None, ctx.session_runs(),
                                    ctx.git.branch, ctx.git.origin_head, allow_roots,
-                                   lambda repo, p: lib.run_git(['check-ignore', '-q', p], repo) is not None)
+                                   lambda repo, p: lib.run_git(['check-ignore', '-q', p], repo) is not None,
+                                   ctx.git.home)
         return _deny(reason) if reason else None
     if tool == 'Bash':
         cmd = ti.get('command') or ''
