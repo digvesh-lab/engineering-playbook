@@ -366,7 +366,8 @@ all of them at the start.
 3. Read `reference/state-file.md`. Create the state file (with its
    `session:` line) and the git exclude entry.
 4. Setup versions: `hooks 1`, `subagents 1`. Add
-   `grep -s "^<host> " ~/.agents/work-flow-setup` to the command of item 3. If a
+   `grep -s "^<host> " ~/.agents/work-flow-setup` to the command of item 3.
+   `<host>` is the command that starts this coding agent, for example `mytool`. If a
    part has no line, a different version, or `untested`, follow its file:
    - hooks: `reference/hooks.md`. Skip this part if the start message of the
      guard (`work-flow started:`) is in context.

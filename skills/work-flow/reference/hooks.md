@@ -12,6 +12,9 @@ The Start section of `SKILL.md` has the current versions. The record is
 `~/.agents/work-flow-setup`, with 1 line for each host and part:
 `<host> <hooks | subagents> <version> <state> <path, or ->`
 
+`<host>` is the command that starts this coding agent, in lower case, with no
+path and no version. Find it yourself. If you are not sure, ask the user.
+
 | The line of this host and part | Do this |
 | --------------------- | ------- |
 | the current version, and `active`, `declined`, or `unsupported` | continue; say nothing |
